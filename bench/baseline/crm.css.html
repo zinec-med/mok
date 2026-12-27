@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline · Northlane CRM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+  --pri: #3b5bdb;
+  --pri-soft: #e9edfb;
+  --bg: #f6f7f9;
+  --card: #fff;
+  --soft: #eff1f4;
+  --ink: #1a1d23;
+  --mut: #697080;
+  --line: #e2e5ea;
+  --warn: #e67700;
+  --warn-soft: #fdf0e1;
+  --r: 10px;
+}
+* { box-sizing: border-box; margin: 0; }
+body { height: 100vh; min-height: 600px; display: grid; grid-template-columns: 208px minmax(0, 1fr) 328px; background: var(--bg); color: var(--ink); font: 14px/1.45 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1 { font-size: 20px; line-height: 1.3; }
+h2, h3 { font-size: 13px; font-weight: 600; }
+small { font-size: 12px; color: var(--mut); }
+.lucide { width: 16px; height: 16px; flex: none; }
+.mut { font-size: 13px; color: var(--mut); }
+.row, .between { display: flex; align-items: center; gap: 8px; }
+.between { justify-content: space-between; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--r); background: var(--pri); color: #fff; font-weight: 600; white-space: nowrap; }
+.btn:hover { filter: brightness(.96); }
+.btn.sec { background: var(--card); border-color: var(--line); color: var(--ink); }
+.btn.soft { background: var(--pri-soft); color: var(--pri); }
+.btn.ghost { background: none; color: var(--ink); }
+.btn.sm { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn.icon { padding: 0 10px; }
+.btn.sm .lucide { width: 14px; height: 14px; }
+.search { display: flex; align-items: center; gap: 8px; width: 200px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); color: var(--mut); }
+.search input { width: 100%; border: 0; outline: 0; background: none; }
+.search:focus-within { border-color: var(--pri); }
+.badge { padding: 1px 8px; border-radius: 99px; background: var(--pri-soft); color: var(--pri); font-size: 12px; font-weight: 600; }
+.badge.sec { background: #e2e5ea; color: var(--ink); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.avatar { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--pri-soft); color: var(--pri); font-size: 9px; font-weight: 600; }
+.avatar.lg { width: 34px; height: 34px; font-size: 12px; }
+.seg { display: flex; padding: 3px; border-radius: var(--r); background: var(--soft); }
+.seg button { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border: 0; border-radius: 7px; background: none; color: var(--mut); font-size: 13px; font-weight: 500; }
+.seg [aria-pressed=true] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px #0002; }
+
+/* Sidebar */
+.sidebar { display: flex; flex-direction: column; gap: 16px; padding: 12px; background: var(--card); border-right: 1px solid var(--line); overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 8px; padding: 4px 8px 0; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.brand span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--pri); color: #fff; }
+.menu { display: grid; gap: 2px; }
+.menu h2 { padding: 0 8px 4px; font-size: 11px; color: var(--mut); }
+.menu a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; font-weight: 500; white-space: nowrap; }
+.menu a:hover { background: var(--soft); }
+.menu a[aria-current] { background: var(--pri-soft); color: var(--pri); }
+.menu .badge { margin-left: auto; }
+.menu.end { margin-top: auto; }
+.user { display: flex; align-items: center; gap: 8px; padding: 12px 8px 0; border-top: 1px solid var(--line); }
+.user small, .contact small, .activity small { display: block; }
+
+/* Board */
+main { display: flex; flex-direction: column; min-width: 0; }
+.bar { padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+.bar.top { padding-block: 14px; }
+.board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; overflow: auto; }
+.stage { display: flex; flex-direction: column; gap: 10px; min-height: max-content; padding: 10px; border-radius: 12px; background: var(--soft); }
+.stage h2 { display: flex; align-items: center; gap: 8px; }
+.stage h2::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--dot); }
+.stage > header small { font-weight: 600; }
+.deal { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: 0 1px 2px #0000000d; cursor: pointer; font-size: 12px; color: var(--mut); }
+.deal:hover { border-color: var(--pri); }
+.deal.selected { border: 2px solid var(--pri); box-shadow: 0 0 0 3px #3b5bdb26; }
+.deal header { align-items: flex-start; font-size: 13px; color: var(--ink); }
+.deal footer span, .deal time { display: flex; align-items: center; gap: 6px; }
+.deal time { gap: 4px; white-space: nowrap; }
+.deal .lucide { width: 12px; height: 12px; }
+
+/* Detail */
+.detail { display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--card); border-left: 1px solid var(--line); overflow-y: auto; }
+.detail > * { flex: none; }
+.detail > header { align-items: flex-start; }
+.detail > header h2 { font-size: 17px; font-weight: 700; }
+.detail > header p { display: flex; align-items: center; gap: 4px; }
+.detail > header p .lucide { width: 14px; height: 14px; }
+.amount { font-size: 28px; line-height: 1.2; }
+.progress small { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.progress b { font-weight: 600; color: var(--ink); }
+progress { display: block; width: 100%; height: 8px; border: 0; border-radius: 99px; overflow: hidden; appearance: none; background: var(--soft); }
+progress::-webkit-progress-bar { background: var(--soft); }
+progress::-webkit-progress-value { border-radius: 99px; background: var(--pri); }
+progress::-moz-progress-bar { border-radius: 99px; background: var(--pri); }
+.actions .btn:first-child { flex: 1; }
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); }
+.tabs a { margin-bottom: -1px; padding: 8px 0; border-bottom: 2px solid transparent; color: var(--mut); font-weight: 500; }
+.tabs a[aria-current] { border-color: var(--pri); color: var(--pri); }
+.facts { display: grid; gap: 10px; font-size: 13px; }
+.facts dt { color: var(--mut); }
+.facts dd { font-weight: 500; }
+.contact { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); }
+.steps, .activity { display: grid; gap: 8px; }
+.steps label { display: flex; align-items: center; gap: 8px; }
+.steps input { width: 16px; height: 16px; margin: 0; accent-color: var(--pri); }
+.activity { gap: 10px; }
+.activity div { display: flex; gap: 10px; font-size: 13px; }
+.activity .lucide { margin-top: 2px; color: var(--pri); }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><span><i data-lucide="handshake"></i></span>Northlane CRM</div>
+  <nav class="menu" aria-label="Main">
+    <a href="#"><i data-lucide="house"></i>Home</a>
+    <a href="#" aria-current="page"><i data-lucide="kanban"></i>Pipeline <span class="badge">14</span></a>
+    <a href="#"><i data-lucide="users"></i>Contacts</a>
+    <a href="#"><i data-lucide="building-2"></i>Companies</a>
+    <a href="#"><i data-lucide="square-check"></i>Tasks <span class="badge warn">3</span></a>
+    <a href="#"><i data-lucide="mail"></i>Inbox</a>
+    <a href="#"><i data-lucide="chart-column"></i>Reports</a>
+  </nav>
+  <nav class="menu" aria-label="Saved views">
+    <h2>SAVED VIEWS</h2>
+    <a href="#"><i data-lucide="star"></i>Closing this month</a>
+    <a href="#"><i data-lucide="flame"></i>Over $50k</a>
+    <a href="#"><i data-lucide="clock"></i>Gone quiet</a>
+  </nav>
+  <nav class="menu end" aria-label="Account">
+    <a href="#"><i data-lucide="settings"></i>Settings</a>
+  </nav>
+  <div class="user">
+    <span class="avatar lg">MT</span>
+    <div><h3>Maya Torres</h3><small>Sales manager</small></div>
+  </div>
+</aside>
+
+<main>
+  <header class="bar top between">
+    <div>
+      <h1>Sales pipeline</h1>
+      <p class="mut">14 open deals worth $612,400</p>
+    </div>
+    <div class="row">
+      <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search deals" aria-label="Search deals"></label>
+      <button class="btn"><i data-lucide="plus"></i>New deal</button>
+    </div>
+  </header>
+
+  <div class="bar between">
+    <div class="row">
+      <button class="btn sec sm"><i data-lucide="user"></i>Owner: All<i data-lucide="chevron-down"></i></button>
+      <button class="btn sec sm"><i data-lucide="calendar"></i>Closes: Q1<i data-lucide="chevron-down"></i></button>
+      <button class="btn soft sm">Value: over $10k<i data-lucide="x"></i></button>
+      <button class="btn ghost sm">Clear</button>
+    </div>
+    <div class="seg">
+      <button aria-pressed="true"><i data-lucide="kanban"></i>Board</button>
+      <button aria-pressed="false"><i data-lucide="list"></i>List</button>
+    </div>
+  </div>
+
+  <div class="board">
+    <section class="stage" style="--dot: #3b82f6">
+      <header class="between"><h2>Qualified <span class="badge sec">5</span></h2><small class="num">$148,200</small></header>
+      <article class="deal">
+        <header class="between"><h3>Fleet tracking rollout</h3><b class="num">$42,000</b></header>
+        <p>Harbor Freightways</p>
+        <footer class="between"><span><span class="avatar">LP</span>Leo Park</span><time><i data-lucide="calendar"></i>Feb 27</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Clinic scheduling</h3><b class="num">$31,500</b></header>
+        <p>Brightwell Health</p>
+        <footer class="between"><span><span class="avatar">AR</span>Ana Ruiz</span><time><i data-lucide="calendar"></i>Mar 6</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Warehouse sensors</h3><b class="num">$28,700</b></header>
+        <p>Coldbrook Foods</p>
+        <footer class="between"><span><span class="avatar">SO</span>Sam Obi</span><time><i data-lucide="calendar"></i>Mar 12</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Campus licences</h3><b class="num">$24,000</b></header>
+        <p>Elmhurst College</p>
+        <footer class="between"><span><span class="avatar">LP</span>Leo Park</span><time><i data-lucide="calendar"></i>Mar 20</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>POS integration</h3><b class="num">$22,000</b></header>
+        <p>Juniper Market</p>
+        <footer class="between"><span><span class="avatar">AR</span>Ana Ruiz</span><time><i data-lucide="calendar"></i>Mar 27</time></footer>
+      </article>
+    </section>
+
+    <section class="stage" style="--dot: #8b5cf6">
+      <header class="between"><h2>Proposal <span class="badge sec">4</span></h2><small class="num">$176,700</small></header>
+      <article class="deal">
+        <header class="between"><h3>Data platform</h3><b class="num">$68,000</b></header>
+        <p>Vantage Insurance</p>
+        <footer class="between"><span><span class="avatar">SO</span>Sam Obi</span><time><i data-lucide="calendar"></i>Feb 13</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Support desk seats</h3><b class="num">$45,200</b></header>
+        <p>Lumen Telecom</p>
+        <footer class="between"><span><span class="avatar">AR</span>Ana Ruiz</span><time><i data-lucide="calendar"></i>Feb 18</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Security audit</h3><b class="num">$37,500</b></header>
+        <p>Orchard Bank</p>
+        <footer class="between"><span><span class="avatar">LP</span>Leo Park</span><time><i data-lucide="calendar"></i>Feb 20</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Onboarding package</h3><b class="num">$26,000</b></header>
+        <p>Tidewater Hotels</p>
+        <footer class="between"><span><span class="avatar">SO</span>Sam Obi</span><time><i data-lucide="calendar"></i>Mar 3</time></footer>
+      </article>
+    </section>
+
+    <section class="stage" style="--dot: #f59e0b">
+      <header class="between"><h2>Negotiation <span class="badge sec">3</span></h2><small class="num">$195,500</small></header>
+      <article class="deal selected">
+        <header class="between"><h3>Regional expansion</h3><b class="num">$86,000</b></header>
+        <p>Meridian Logistics</p>
+        <footer class="between"><span><span class="avatar">AR</span>Ana Ruiz</span><time><i data-lucide="calendar"></i>Jan 30</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Multi-site renewal</h3><b class="num">$64,500</b></header>
+        <p>Pinecrest Dental</p>
+        <footer class="between"><span><span class="avatar">LP</span>Leo Park</span><time><i data-lucide="calendar"></i>Feb 4</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Analytics add-on</h3><b class="num">$45,000</b></header>
+        <p>Solstice Energy</p>
+        <footer class="between"><span><span class="avatar">SO</span>Sam Obi</span><time><i data-lucide="calendar"></i>Feb 9</time></footer>
+      </article>
+    </section>
+
+    <section class="stage" style="--dot: #22c55e">
+      <header class="between"><h2>Contract sent <span class="badge sec">2</span></h2><small class="num">$92,000</small></header>
+      <article class="deal">
+        <header class="between"><h3>Enterprise plan</h3><b class="num">$54,000</b></header>
+        <p>Kestrel Aerospace</p>
+        <footer class="between"><span><span class="avatar">AR</span>Ana Ruiz</span><time><i data-lucide="calendar"></i>Jan 16</time></footer>
+      </article>
+      <article class="deal">
+        <header class="between"><h3>Annual support</h3><b class="num">$38,000</b></header>
+        <p>Fairmont Paper</p>
+        <footer class="between"><span><span class="avatar">SO</span>Sam Obi</span><time><i data-lucide="calendar"></i>Jan 22</time></footer>
+      </article>
+    </section>
+  </div>
+</main>
+
+<aside class="detail" aria-label="Deal details">
+  <header class="between">
+    <div>
+      <h2>Regional expansion</h2>
+      <p class="mut"><i data-lucide="building-2"></i>Meridian Logistics</p>
+    </div>
+    <button class="btn ghost sm" aria-label="Close"><i data-lucide="x"></i></button>
+  </header>
+  <div class="between"><b class="amount num">$86,000</b><span class="badge warn">Negotiation</span></div>
+  <div class="progress">
+    <small>Stage 3 of 4 <b>70% likely to close</b></small>
+    <progress value="70" max="100" aria-label="Likelihood to close"></progress>
+  </div>
+  <div class="row actions">
+    <button class="btn"><i data-lucide="arrow-right"></i>Move to contract</button>
+    <button class="btn sec icon" aria-label="Email"><i data-lucide="mail"></i></button>
+    <button class="btn sec icon" aria-label="Call"><i data-lucide="phone"></i></button>
+  </div>
+  <nav class="tabs" aria-label="Deal sections">
+    <a href="#" aria-current="page">Overview</a>
+    <a href="#">Activity</a>
+    <a href="#">Files</a>
+  </nav>
+  <dl class="facts">
+    <div class="between"><dt>Owner</dt><dd>Ana Ruiz</dd></div>
+    <div class="between"><dt>Expected close</dt><dd>Jan 30</dd></div>
+    <div class="between"><dt>Source</dt><dd>Customer referral</dd></div>
+    <div class="between"><dt>Plan</dt><dd>Business, 120 seats</dd></div>
+  </dl>
+  <div class="contact">
+    <span class="avatar lg">DC</span>
+    <div><h3>Daniel Cho</h3><small>VP Operations, decision maker</small></div>
+  </div>
+  <section class="steps">
+    <h3>Next steps</h3>
+    <label><input type="checkbox" checked>Share revised pricing</label>
+    <label><input type="checkbox">Confirm security review</label>
+    <label><input type="checkbox">Book call with legal</label>
+  </section>
+  <section class="activity">
+    <h3>Recent activity</h3>
+    <div><i data-lucide="phone"></i><p>Call with Daniel, 24 min <small>Asked for a two-year discount</small></p></div>
+    <div><i data-lucide="file-text"></i><p>Proposal v2 opened <small>Viewed 4 times by 2 people</small></p></div>
+  </section>
+</aside>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+theme pri#4f46e5 r12 font-Inter head-Sora
+.wrap = w-full maxw1120 mx-auto px24 @800:px16
+def feat
+ row g10 top t14
+  {check 18 c-pri}
+  span fill: $1
+def faq
+ card g8 p20
+  row between g12
+   semi t16: $1
+   {chevron-down 18 c-mut}
+  t14/22 c-mut: $2
+@ 1280,390: Pricing
+header.wrap between py16
+ row g8 bold t18: {layers 22 c-pri} Relaybase
+ nav g24 t14 c-mut @800:hide: Product | Integrations | {c-ink semi: Pricing} | Docs
+ row g8
+  btn ghost sm @800:hide: Sign in
+  btn sec sm: Book a demo
+section.wrap pt56 pb32 g16 mid tc @800:pt32
+ badge pri: 14-day free trial on every plan
+ h1 t48/54 maxw680 @800:t32/38: Pricing that grows with your support team
+ t18/28 c-mut maxw560 @800:t16/24: Start free, upgrade when your inbox gets busy. No setup fees, cancel anytime.
+ row g12 mt8 wrap center
+  seg: Monthly | *Yearly
+  badge ok: Save 20%
+section.wrap
+ grid cols3 g24 stretch @800:cols1 @800:g16
+  card p28 g20
+   col g6
+    h3 t20: Starter
+    t14/20 c-mut: For small teams setting up their first shared inbox.
+   col g4
+    row base g6
+     t44 bold num: $0
+     c-mut t14: per month
+    t13 c-mut: Free forever, up to 3 seats
+   btn sec w-full: Start with Starter
+   hr
+   col g12
+    feat*
+     1 shared inbox
+     500 conversations a month
+     Email and live chat
+     30-day message history
+  card p28 g20 bd2-pri sh3
+   col g6
+    row between
+     h3 t20: Team
+     badge pri: Most popular
+    t14/20 c-mut: For growing teams that need automation and reporting.
+   col g4
+    row base g6
+     t44 bold num: $24
+     strike c-mut t16 num: $30
+     c-mut t14: per seat / month
+    t13 c-mut: $288 per seat, billed yearly
+   btn w-full: Start 14-day free trial
+   hr
+   col g12
+    feat*
+     Unlimited shared inboxes
+     10,000 conversations a month
+     Automation rules and SLAs
+     Reports and CSAT surveys
+     Slack, HubSpot and Jira
+  card p28 g20
+   col g6
+    h3 t20: Business
+    t14/20 c-mut: For larger organisations with security requirements.
+   col g4
+    row base g6
+     t44 bold num: $56
+     strike c-mut t16 num: $70
+     c-mut t14: per seat / month
+    t13 c-mut: $672 per seat, billed yearly
+   btn sec w-full: Talk to sales
+   hr
+   col g12
+    feat*
+     Everything in Team
+     Unlimited conversations
+     SAML SSO and SCIM
+     Audit log and custom roles
+     Dedicated success manager
+ row g24 center wrap mt24 t13 c-mut @800:g12: {credit-card 16} No card required | {refresh-cw 16} Switch plans anytime | {shield-check 16} GDPR compliant
+section.wrap pt80 g24 @800:pt56
+ col g8 tc
+  h2 t32 @800:t26: Compare every feature
+  c-mut: The full breakdown, side by side.
+ card p0 scroll
+  table minw340 @800:t13: Feature | Starter | Team | Business
+   {semi c-pri: Inbox} | | |
+   Seats included | Up to 3 | Unlimited | Unlimited
+   Shared inboxes | 1 | Unlimited | Unlimited
+   Conversations / month | 500 | 10,000 | Unlimited
+   Message history | 30 days | 2 years | Unlimited
+   {semi c-pri: Automation} | | |
+   Routing rules | {minus 16 c-mut} | {check 18 c-pri} | {check 18 c-pri}
+   SLA policies | {minus 16 c-mut} | {check 18 c-pri} | {check 18 c-pri}
+   CSAT surveys | {minus 16 c-mut} | {check 18 c-pri} | {check 18 c-pri}
+   API access | {minus 16 c-mut} | {check 18 c-pri} | {check 18 c-pri}
+   {semi c-pri: Security and support} | | |
+   Two-factor login | {check 18 c-pri} | {check 18 c-pri} | {check 18 c-pri}
+   SAML SSO and SCIM | {minus 16 c-mut} | {minus 16 c-mut} | {check 18 c-pri}
+   Audit log | {minus 16 c-mut} | {minus 16 c-mut} | {check 18 c-pri}
+   Support | Community | Email, 8 h | Priority, 1 h
+section.wrap pt80 g24 @800:pt56
+ col g8 tc
+  h2 t32 @800:t26: Frequently asked questions
+  c-mut: Something else on your mind? {a semi: Chat with us}
+ grid cols2 g16 top @800:cols1 @800:g12
+  faq*
+   What happens when my trial ends? | You move to Starter automatically unless you add a payment method. Your conversations and settings stay in place.
+   Can I change plans later? | Yes. Upgrades apply right away and are prorated. Downgrades take effect at your next renewal.
+   What counts as a conversation? | One thread with one customer, however many replies it takes. Spam and internal notes are never counted.
+   Do you offer discounts? | Registered nonprofits and schools get 30% off Team and Business. Send us proof of status to apply.
+   What if we go over our limit? | Nothing gets blocked. We let you know by email and suggest a better plan if it happens two months in a row.
+   How can I pay? | All major credit cards. Business customers on yearly billing can also pay by invoice or bank transfer.
+section.wrap py80 @800:py56
+ card bg-pri c-on p48 g16 mid tc bd-none @800:p24
+  h2 t30/36 c-on @800:t24/30: Clear your inbox by Friday
+  maxw480 o80: Try every Team feature free for 14 days. Setup takes about ten minutes.
+  btn lg bg-on c-pri mt8: Start free trial
+footer bt
+ row.wrap between py24 wrap g12 t13 c-mut
+  span: © 2026 Relaybase, Inc.
+  row g20: Terms | Privacy | Security | Status

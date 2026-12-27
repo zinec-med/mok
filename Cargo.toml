@@ -1,0 +1,20 @@
+[package]
+name = "mok"
+version = "0.2.0"
+rust-version = "1.85"
+edition = "2021"
+description = "A token-efficient markdown-like language for UI mocks, made for AI to write"
+license = "MIT"
+
+[dependencies]
+bumpalo = { version = "3", features = ["collections"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[[example]]
+name = "speed"
+path = "bench/speed.rs"

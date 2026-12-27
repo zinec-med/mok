@@ -1,0 +1,2 @@
+- `src/icons.rs`: Lucide icons, ISC License, © Lucide Contributors; portions © Cole Bemis (Feather, MIT). https://lucide.dev/license
+- `src/palette.rs`: colour values from Tailwind CSS v3, MIT License, © Tailwind Labs, Inc.

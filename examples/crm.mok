@@ -1,0 +1,137 @@
+theme pri#3b5bdb r10 font-Inter bg#f6f7f9 ok#2b8a3e warn#e67700
+.deal = bg-card bd r10 p12 g8 sh1 cur hover:bd-pri
+def deal
+ col.deal
+  row between top g8
+   t13 semi: $1
+   t13 bold num: $2
+  t12 c-mut: $3
+  row between
+   row g6
+    av 22: $4
+    t12 c-mut: $4
+   t12 c-mut: {calendar 12} $5
+def stage
+ col fill g10 bg-soft r12 p10 w0
+  row between
+   row g8
+    dot bg-$4
+    t13 semi: $1
+    badge sec: $2
+   t12 semi c-mut num: $3
+  slot
+def fact
+ row between
+  t13 c-mut: $1
+  t13 med: $2
+@ 1440x900: Pipeline
+row stretch fill g0 h-full
+ aside w208 bg-card br p12 g16
+  row g8 px8 pt4
+   center s28 bg-pri r8 c#fff: {handshake 16}
+   t15 bold: Northlane CRM
+  menu: {house} Home | *{kanban} Pipeline {badge: 14} | {users} Contacts | {building-2} Companies | {square-check} Tasks {badge warn: 3} | {mail} Inbox | {chart-column} Reports
+  col g4
+   t11 semi c-mut px8: SAVED VIEWS
+   menu: {star} Closing this month | {flame} Over $50k | {clock} Gone quiet
+  spacer
+  menu: {settings} Settings
+  row g8 bt pt12 px8
+   av 32: Maya Torres
+   col g0
+    t13 semi: Maya Torres
+    t12 c-mut: Sales manager
+ main fill w0 g0
+  header between px20 py14 bg-card bb
+   col g2
+    t20 bold: Sales pipeline
+    t13 c-mut: 14 open deals worth $612,400
+   row g8
+    input w200: {search} Search deals
+    btn: {plus} New deal
+  row between px20 py10 bg-card bb
+   row g8
+    btn sec sm: {user} Owner: All {chevron-down 14}
+    btn sec sm: {calendar} Closes: Q1 {chevron-down 14}
+    btn soft sm: Value: over $10k {x 14}
+    btn ghost sm: Clear
+   seg: *{kanban} Board | {list} List
+  row stretch fill g12 p16 scroll
+   stage: Qualified | 5 | $148,200 | blue500
+    deal*
+     Fleet tracking rollout | $42,000 | Harbor Freightways | Leo Park | Feb 27
+     Clinic scheduling | $31,500 | Brightwell Health | Ana Ruiz | Mar 6
+     Warehouse sensors | $28,700 | Coldbrook Foods | Sam Obi | Mar 12
+     Campus licences | $24,000 | Elmhurst College | Leo Park | Mar 20
+     POS integration | $22,000 | Juniper Market | Ana Ruiz | Mar 27
+   stage: Proposal | 4 | $176,700 | violet500
+    deal*
+     Data platform | $68,000 | Vantage Insurance | Sam Obi | Feb 13
+     Support desk seats | $45,200 | Lumen Telecom | Ana Ruiz | Feb 18
+     Security audit | $37,500 | Orchard Bank | Leo Park | Feb 20
+     Onboarding package | $26,000 | Tidewater Hotels | Sam Obi | Mar 3
+   stage: Negotiation | 3 | $195,500 | amber500
+    col.deal bd2-pri ring3-pri/15
+     row between top g8
+      t13 semi: Regional expansion
+      t13 bold num: $86,000
+     t12 c-mut: Meridian Logistics
+     row between
+      row g6
+       av 22: Ana Ruiz
+       t12 c-mut: Ana Ruiz
+      t12 c-mut: {calendar 12} Jan 30
+    deal*
+     Multi-site renewal | $64,500 | Pinecrest Dental | Leo Park | Feb 4
+     Analytics add-on | $45,000 | Solstice Energy | Sam Obi | Feb 9
+   stage: Contract sent | 2 | $92,000 | green500
+    deal*
+     Enterprise plan | $54,000 | Kestrel Aerospace | Ana Ruiz | Jan 16
+     Annual support | $38,000 | Fairmont Paper | Sam Obi | Jan 22
+ aside w328 bg-card bl p20 g16 scroll
+  row between top
+   col g2
+    t17 bold: Regional expansion
+    t13 c-mut: {building-2 14} Meridian Logistics
+   btn ghost sm: {x}
+  row between
+   t28 bold num: $86,000
+   badge warn: Negotiation
+  col g6
+   row between
+    t12 c-mut: Stage 3 of 4
+    t12 semi: 70% likely to close
+   progress 70
+  row g8
+   btn fill: {arrow-right} Move to contract
+   btn sec: {mail}
+   btn sec: {phone}
+  tabs: *Overview | Activity | Files
+  col g10
+   fact*
+    Owner | Ana Ruiz
+    Expected close | Jan 30
+    Source | Customer referral
+    Plan | Business, 120 seats
+  row g10 bd r10 p12
+   av 36: Daniel Cho
+   col g0 fill
+    t13 semi: Daniel Cho
+    t12 c-mut: VP Operations, decision maker
+  col g8
+   t13 semi: Next steps
+   check on: Share revised pricing
+   check: Confirm security review
+   check: Book call with legal
+  col g10
+   t13 semi: Recent activity
+   row top g10
+    {phone 16 c-pri}
+    col g0
+     t13: Call with Daniel, 24 min
+     t12 c-mut: Asked for a two-year discount
+   row top g10
+    {file-text 16 c-pri}
+    col g0
+     t13: Proposal v2 opened
+     t12 c-mut: Viewed 4 times by 2 people

@@ -1,0 +1,40 @@
+theme pri#ffd60a on#111 ink#111417 mut#565d66 r6 font-Archivo
+.wrap = px64 @800:px20
+def point
+ col g10
+  {$1 28}
+  ### $2
+  p c-mut t15: $3
+@ 1280,390: Landing
+header.wrap between py18
+ b t20: Trailhead
+ nav g28 med @800:hide: Routes | Gear lists | Guides | Pricing
+ row g10
+  btn ghost @800:hide: Sign in
+  btn: Plan a trip
+box bg-pri
+ grid.wrap cols1.1fr,1fr @800:cols1 mid gx48
+  col g20 py72 @800:py40
+   h1 t64/1 @800:t42 black ls-2: Know the trail before you lace up
+   p t18 maxw460: Live conditions, water sources and bail-out points for 12,000 marked routes, all available offline.
+   row g12 wrap
+    btn lg bg-ink c-white: {map} Explore routes
+    btn lg ghost: {play} See how it works
+  box h460 @800:h280 self-stretch
+   img inset0 abs r0 h-full: alpine ridge
+   card abs x-28 bottom32 w250 g8 sh3 @800:x20
+    row between
+     b: Ridge Loop
+     badge ok: Open
+    row g12 t13 c-mut: {route} 14.2 km | {mountain} 860 m
+    chart spark h44: 2 3 5 9 14 13 17 12 8 6 3 2
+box.wrap py72 @800:py40
+ h2 t36 maxw560: Three things every hiker checks, on one screen
+ grid cols3 @800:cols1 g32 mt36
+  point*
+   droplet | Water, mapped weekly | Springs and taps are checked by rangers and hikers, with the date of the last report.
+   cloud-rain | Weather by the hour | Wind, rain and freezing level for the summit, not just the car park.
+   log-out | A way down | Every bail-out point is marked with its distance to the nearest road.
+footer.wrap between py24 bt c-mut t13 wrap g12
+ : © 2026 Trailhead
+ row g20: Privacy | Terms | Contact

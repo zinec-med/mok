@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Dinners</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: { pri: '#e4572e', bg: '#fffaf5', card: '#fff', line: '#f0e4d8', soft: '#f8eee3', ink: '#2a211b', mut: '#7d6f64', ok: '#15803d', star: '#f2a600' },
+      fontFamily: { sans: ['Inter', 'sans-serif'], head: ['Fraunces', 'serif'] },
+      borderRadius: { ui: '14px' }
+    }
+  }
+}
+</script>
+<style type="text/tailwindcss">
+@layer base {
+  h1, h2 { @apply font-head font-bold leading-tight tracking-tight }
+  [data-lucide], .lucide { @apply size-[1em] shrink-0 }
+}
+@layer components {
+  .screen { @apply relative flex h-[844px] w-[390px] shrink-0 flex-col overflow-hidden bg-bg shadow-xl }
+  .btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-ui px-4 font-semibold transition hover:brightness-95 }
+  .btn-lg { @apply h-12 px-5 text-base }
+  .btn-pri { @apply bg-pri text-white }
+  .btn-icon { @apply w-10 px-0 text-lg }
+  .chip { @apply whitespace-nowrap rounded-full border border-line bg-card px-3.5 py-2 text-[13px] font-medium }
+  .tab { @apply flex flex-1 flex-col items-center gap-1 text-[11px] font-medium text-mut }
+}
+</style>
+</head>
+<body class="flex flex-wrap items-start justify-center gap-10 bg-neutral-200 p-10 font-sans text-[15px] leading-normal text-ink">
+
+<section id="welcome" class="screen">
+  <div role="img" aria-label="Harvest hills" class="h-[430px] shrink-0 bg-gradient-to-br from-amber-200 via-orange-300 to-lime-700"></div>
+  <div class="flex flex-1 flex-col gap-3.5 p-7">
+    <h1 class="text-[38px]">Dinner from the farm next door</h1>
+    <p class="text-base text-mut">Order by noon and eat what was picked this morning.</p>
+    <a href="#home" class="btn btn-lg btn-pri mt-auto">Get started</a>
+    <a href="#home" class="btn btn-lg hover:bg-soft">I have an account</a>
+  </div>
+</section>
+
+<section id="home" class="screen">
+  <div class="flex h-11 shrink-0 items-center justify-between px-6 text-sm font-semibold">
+    9:41
+    <div class="flex gap-1.5 text-base"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></div>
+  </div>
+  <main class="flex min-h-0 flex-1 flex-col gap-[18px] overflow-y-auto px-5 py-2">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-[13px] text-mut">Deliver to</p>
+        <p class="flex items-center gap-1 text-base font-semibold"><i data-lucide="map-pin" class="size-[18px] text-pri"></i>14 Orchard Lane<i data-lucide="chevron-down"></i></p>
+      </div>
+      <span class="grid size-[42px] place-items-center rounded-full bg-pri/15 text-sm font-semibold text-pri">NR</span>
+    </div>
+    <label class="flex h-12 shrink-0 items-center gap-2.5 rounded-full border border-line bg-card px-4 text-base text-mut focus-within:border-pri">
+      <i data-lucide="search" class="size-[18px]"></i>
+      <input type="search" aria-label="Search" placeholder="Tomatoes, stew, bread…" class="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-mut">
+      <i data-lucide="sliders-horizontal" class="size-[18px]"></i>
+    </label>
+    <div class="-mx-5 flex shrink-0 gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
+      <button class="chip !border-ink !bg-ink text-bg">All</button>
+      <button class="chip">Vegetables</button>
+      <button class="chip">Stews</button>
+      <button class="chip">Bakery</button>
+      <button class="chip">Dairy</button>
+    </div>
+    <div class="h-[150px] shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-amber-300 via-orange-400 to-emerald-700">
+      <div class="flex h-full flex-col justify-end gap-1 bg-black/25 p-[18px] text-white">
+        <h2 class="text-[22px]">Autumn squash week</h2>
+        <p class="text-[13px]">20% off until Sunday</p>
+      </div>
+    </div>
+    <div class="flex items-center justify-between">
+      <h2 class="text-[22px]">Near you</h2>
+      <a href="#home" class="text-[13px] font-semibold text-pri">See all</a>
+    </div>
+    <article class="relative flex items-center gap-3.5">
+      <div class="size-[84px] shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-600"></div>
+      <div class="flex flex-1 flex-col gap-1">
+        <a href="#dish" class="font-semibold after:absolute after:inset-0">Roast squash soup</a>
+        <p class="text-[13px] text-mut">Hillcrest Farm, 25 min</p>
+        <p class="flex items-center gap-1.5 text-[13px]"><i data-lucide="star" class="size-3.5 fill-star text-star"></i>4.9 <span class="text-mut">(212)</span></p>
+      </div>
+      <button aria-label="Add Roast squash soup" class="btn btn-icon z-10 bg-pri/10 text-pri"><i data-lucide="plus"></i></button>
+    </article>
+    <article class="relative flex items-center gap-3.5">
+      <div class="size-[84px] shrink-0 rounded-2xl bg-gradient-to-br from-red-300 to-red-600"></div>
+      <div class="flex flex-1 flex-col gap-1">
+        <a href="#dish" class="font-semibold after:absolute after:inset-0">Tomato galette</a>
+        <p class="text-[13px] text-mut">Three Oaks, 35 min</p>
+        <p class="flex items-center gap-1.5 text-[13px]"><i data-lucide="star" class="size-3.5 fill-star text-star"></i>4.7 <span class="text-mut">(98)</span></p>
+      </div>
+      <button aria-label="Add Tomato galette" class="btn btn-icon z-10 bg-pri/10 text-pri"><i data-lucide="plus"></i></button>
+    </article>
+    <article class="relative flex items-center gap-3.5">
+      <div class="size-[84px] shrink-0 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-600"></div>
+      <div class="flex flex-1 flex-col gap-1">
+        <a href="#dish" class="font-semibold after:absolute after:inset-0">Buttermilk loaf</a>
+        <p class="text-[13px] text-mut">Mill Road Bakery, 20 min</p>
+        <p class="flex items-center gap-1.5 text-[13px]"><i data-lucide="star" class="size-3.5 fill-star text-star"></i>4.8 <span class="text-mut">(340)</span></p>
+      </div>
+      <button aria-label="Add Buttermilk loaf" class="btn btn-icon z-10 bg-pri/10 text-pri"><i data-lucide="plus"></i></button>
+    </article>
+  </main>
+  <nav class="z-20 flex shrink-0 border-t border-line bg-card px-2 pb-6 pt-2.5">
+    <a href="#home" aria-current="page" class="tab !text-pri"><i data-lucide="house" class="size-[22px]"></i>Home</a>
+    <a href="#home" class="tab"><i data-lucide="search" class="size-[22px]"></i>Browse</a>
+    <a href="#home" class="tab"><i data-lucide="shopping-bag" class="size-[22px]"></i>Basket</a>
+    <a href="#home" class="tab"><i data-lucide="user" class="size-[22px]"></i>You</a>
+  </nav>
+</section>
+
+<section id="dish" class="screen">
+  <div role="img" aria-label="Squash field" class="h-[360px] shrink-0 bg-gradient-to-br from-amber-300 via-orange-500 to-green-800"></div>
+  <div class="absolute inset-x-5 top-5 flex justify-between">
+    <a href="#home" aria-label="Back" class="btn btn-icon !rounded-full border border-line bg-card"><i data-lucide="arrow-left"></i></a>
+    <button aria-label="Save" class="btn btn-icon !rounded-full border border-line bg-card"><i data-lucide="heart"></i></button>
+  </div>
+  <div class="relative -mt-7 flex flex-1 flex-col gap-4 rounded-t-[28px] bg-bg p-6">
+    <div class="flex items-start justify-between">
+      <div class="space-y-1">
+        <h1 class="text-[28px]">Roast squash soup</h1>
+        <p class="text-mut">Hillcrest Farm, 25 min</p>
+      </div>
+      <span class="inline-flex items-center gap-1 rounded-full bg-ok/10 px-2.5 py-1 text-xs font-semibold text-ok"><i data-lucide="leaf" class="size-[13px]"></i>Vegan</span>
+    </div>
+    <div class="flex gap-5 text-[13px] text-mut [&>span]:flex [&>span]:items-center [&>span]:gap-1.5">
+      <span><i data-lucide="flame" class="size-4"></i>320 kcal</span>
+      <span><i data-lucide="clock" class="size-4"></i>25 min</span>
+      <span><i data-lucide="star" class="size-4"></i>4.9</span>
+    </div>
+    <p class="text-mut">Butternut squash roasted with sage and garlic, finished with toasted seeds. Serves two.</p>
+    <b id="portion">Portion</b>
+    <div role="radiogroup" aria-labelledby="portion" class="flex rounded-ui bg-soft p-1 text-center text-sm font-medium text-mut [&>label]:flex-1 [&>label]:cursor-pointer [&>label]:rounded-[10px] [&>label]:py-1.5">
+      <label class="has-[:checked]:bg-card has-[:checked]:text-ink has-[:checked]:shadow-sm"><input type="radio" name="portion" class="sr-only" checked>Small</label>
+      <label class="has-[:checked]:bg-card has-[:checked]:text-ink has-[:checked]:shadow-sm"><input type="radio" name="portion" class="sr-only">Regular</label>
+      <label class="has-[:checked]:bg-card has-[:checked]:text-ink has-[:checked]:shadow-sm"><input type="radio" name="portion" class="sr-only">Family</label>
+    </div>
+    <label class="flex items-center gap-2.5"><input type="checkbox" checked class="size-[18px] accent-pri">Add a slice of sourdough (+$2)</label>
+    <div class="mt-auto flex items-center gap-3.5">
+      <div class="flex h-12 items-center gap-3.5 rounded-ui border border-line px-3.5 font-semibold">
+        <button aria-label="Decrease quantity"><i data-lucide="minus" class="size-[18px]"></i></button>
+        1
+        <button aria-label="Increase quantity"><i data-lucide="plus" class="size-[18px]"></i></button>
+      </div>
+      <a href="#home" class="btn btn-lg btn-pri flex-1">Add for $11.50</a>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons()</script>
+</body>
+</html>

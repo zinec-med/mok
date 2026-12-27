@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Dinners</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --pri: #e4572e;
+  --bg: #fffaf5;
+  --card: #fff;
+  --soft: #f8eee3;
+  --line: #f0e4d8;
+  --ink: #2a211b;
+  --mut: #7d7067;
+  --ok: #15803d;
+  --star: #f2a600;
+  --r: 14px;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;
+  padding: 40px; background: #e9e4de; color: var(--ink);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+}
+h1, h2 { font-family: Fraunces, serif; font-weight: 700; line-height: 1.15; }
+h1 { font-size: 28px; }
+h2 { font-size: 22px; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+small { font-size: 13px; color: var(--mut); }
+.lucide { width: 18px; height: 18px; flex: none; }
+
+.screen {
+  position: relative; display: flex; flex-direction: column;
+  width: 390px; height: 844px; overflow: hidden;
+  background: var(--bg); border-radius: 32px; box-shadow: 0 12px 40px #0002;
+}
+.row { display: flex; align-items: center; gap: 14px; }
+.between { justify-content: space-between; }
+.muted { color: var(--mut); }
+.push { margin-top: auto; }
+.accent { color: var(--pri); }
+.photo { background: linear-gradient(135deg, #f3c677, #d9773f 50%, #6f7d3c); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--r);
+  background: var(--pri); color: #fff; font-weight: 600;
+}
+.btn:hover { filter: brightness(.95); }
+.btn-lg { height: 50px; font-size: 16px; }
+.btn-ghost { background: none; color: var(--ink); }
+.btn-ghost:hover { background: var(--soft); }
+.btn-icon { width: 42px; padding: 0; }
+.btn-soft { background: #e4572e1f; color: var(--pri); }
+.btn-round { border-color: var(--line); border-radius: 50%; background: var(--card); color: var(--ink); }
+
+/* Welcome */
+.welcome-photo { height: 430px; flex: none; }
+.welcome-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+.welcome-body h1 { font-size: 38px; }
+.welcome-body p { font-size: 16px; }
+
+/* Home */
+.status { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px 6px; font-size: 14px; font-weight: 600; }
+.status span { display: flex; gap: 5px; }
+.status .lucide { width: 16px; height: 16px; }
+.home { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 8px 20px; scrollbar-width: none; }
+.home > * { flex: none; }
+.address { display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 600; }
+.address .lucide:last-child { width: 16px; height: 16px; }
+.avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #e4572e26; color: var(--pri); font-size: 14px; font-weight: 600; }
+.search { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--mut); }
+.search:focus-within { border-color: var(--pri); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); }
+.search input::placeholder { color: var(--mut); }
+.chips { display: flex; gap: 8px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+.chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.promo { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; height: 150px; padding: 18px; border-radius: 24px; background: linear-gradient(#00000040, #00000040), linear-gradient(135deg, #f0b765, #c9692f 55%, #5f6f35); color: #fff; }
+.promo p { font-size: 13px; }
+.see-all { color: var(--pri); font-size: 13px; font-weight: 600; }
+.dish { position: relative; }
+.dish .photo { width: 84px; height: 84px; flex: none; border-radius: 16px; }
+.dish-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.dish h3 { font-size: 15px; font-weight: 600; }
+.dish h3 a::after { content: ""; position: absolute; inset: 0; }
+.dish .btn { position: relative; z-index: 1; }
+.rating { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.rating .lucide { width: 14px; height: 14px; fill: var(--star); color: var(--star); }
+.tabbar { display: flex; padding: 10px 8px 22px; border-top: 1px solid var(--line); background: var(--card); }
+.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--mut); font-size: 11px; font-weight: 500; }
+.tabbar .active { color: var(--pri); }
+.tabbar .lucide { width: 22px; height: 22px; }
+
+/* Dish */
+.dish-photo { height: 360px; flex: none; }
+.dish-nav { position: absolute; inset: 20px 20px auto; }
+.sheet { position: relative; flex: 1; display: flex; flex-direction: column; gap: 16px; margin-top: -28px; padding: 24px; border-radius: 28px 28px 0 0; background: var(--bg); }
+.sheet header { align-items: flex-start; }
+.sheet header p { margin-top: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; background: #15803d1f; color: var(--ok); font-size: 12px; font-weight: 600; }
+.badge .lucide { width: 13px; height: 13px; }
+.facts { display: flex; gap: 20px; padding: 0; list-style: none; font-size: 13px; }
+.facts li { display: flex; align-items: center; gap: 6px; }
+.facts .lucide { width: 16px; height: 16px; }
+.portion { display: flex; padding: 4px; border: 0; border-radius: var(--r); background: var(--soft); }
+.portion-label { font-weight: 700; }
+.portion label { flex: 1; padding: 7px; border-radius: 10px; color: var(--mut); font-size: 14px; font-weight: 500; text-align: center; cursor: pointer; }
+.portion label:has(:checked) { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px #0002; }
+.portion label:has(:focus-visible) { outline: 2px solid var(--pri); }
+.portion input { position: absolute; opacity: 0; }
+.check { display: flex; align-items: center; gap: 10px; }
+.check input { width: 20px; height: 20px; accent-color: var(--pri); }
+.stepper { display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); font-weight: 600; }
+.stepper button { display: flex; padding: 0; border: 0; background: none; }
+.add { flex: 1; }
+
+@media (max-width: 480px) {
+  body { padding: 0; gap: 24px; }
+  .screen { width: 100%; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="screen" id="welcome">
+  <div class="photo welcome-photo" role="img" aria-label="Harvest hills"></div>
+  <div class="welcome-body">
+    <h1>Dinner from the farm next door</h1>
+    <p class="muted">Order by noon and eat what was picked this morning.</p>
+    <a class="btn btn-lg push" href="#home">Get started</a>
+    <a class="btn btn-lg btn-ghost" href="#home">I have an account</a>
+  </div>
+</main>
+
+<main class="screen" id="home">
+  <div class="status">9:41 <span><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="home">
+    <header class="row between">
+      <div>
+        <small>Deliver to</small>
+        <div class="address"><i data-lucide="map-pin" class="accent"></i> 14 Orchard Lane <i data-lucide="chevron-down"></i></div>
+      </div>
+      <span class="avatar" role="img" aria-label="Nadia Rahman">NR</span>
+    </header>
+    <label class="search">
+      <i data-lucide="search"></i>
+      <input type="search" placeholder="Tomatoes, stew, bread…" aria-label="Search">
+      <i data-lucide="sliders-horizontal"></i>
+    </label>
+    <div class="chips">
+      <button class="chip active">All</button>
+      <button class="chip">Vegetables</button>
+      <button class="chip">Stews</button>
+      <button class="chip">Bakery</button>
+      <button class="chip">Dairy</button>
+    </div>
+    <section class="promo">
+      <h2>Autumn squash week</h2>
+      <p>20% off until Sunday</p>
+    </section>
+    <div class="row between">
+      <h2>Near you</h2>
+      <a class="see-all" href="#home">See all</a>
+    </div>
+    <article class="row dish">
+      <div class="photo"></div>
+      <div class="dish-info">
+        <h3><a href="#dish">Roast squash soup</a></h3>
+        <small>Hillcrest Farm, 25 min</small>
+        <div class="rating"><i data-lucide="star"></i> 4.9 <span class="muted">(212)</span></div>
+      </div>
+      <button class="btn btn-icon btn-soft" aria-label="Add Roast squash soup"><i data-lucide="plus"></i></button>
+    </article>
+    <article class="row dish">
+      <div class="photo"></div>
+      <div class="dish-info">
+        <h3><a href="#dish">Tomato galette</a></h3>
+        <small>Three Oaks, 35 min</small>
+        <div class="rating"><i data-lucide="star"></i> 4.7 <span class="muted">(98)</span></div>
+      </div>
+      <button class="btn btn-icon btn-soft" aria-label="Add Tomato galette"><i data-lucide="plus"></i></button>
+    </article>
+    <article class="row dish">
+      <div class="photo"></div>
+      <div class="dish-info">
+        <h3><a href="#dish">Buttermilk loaf</a></h3>
+        <small>Mill Road Bakery, 20 min</small>
+        <div class="rating"><i data-lucide="star"></i> 4.8 <span class="muted">(340)</span></div>
+      </div>
+      <button class="btn btn-icon btn-soft" aria-label="Add Buttermilk loaf"><i data-lucide="plus"></i></button>
+    </article>
+  </div>
+  <nav class="tabbar">
+    <a class="active" href="#home" aria-current="page"><i data-lucide="house"></i> Home</a>
+    <a href="#home"><i data-lucide="search"></i> Browse</a>
+    <a href="#home"><i data-lucide="shopping-bag"></i> Basket</a>
+    <a href="#home"><i data-lucide="user"></i> You</a>
+  </nav>
+</main>
+
+<main class="screen" id="dish">
+  <div class="photo dish-photo" role="img" aria-label="Squash field"></div>
+  <nav class="row between dish-nav">
+    <a class="btn btn-icon btn-round" href="#home" aria-label="Back"><i data-lucide="arrow-left"></i></a>
+    <button class="btn btn-icon btn-round" aria-label="Save"><i data-lucide="heart"></i></button>
+  </nav>
+  <div class="sheet">
+    <header class="row between">
+      <div>
+        <h1>Roast squash soup</h1>
+        <p class="muted">Hillcrest Farm, 25 min</p>
+      </div>
+      <span class="badge"><i data-lucide="leaf"></i> Vegan</span>
+    </header>
+    <ul class="facts muted">
+      <li><i data-lucide="flame"></i> 320 kcal</li>
+      <li><i data-lucide="clock"></i> 25 min</li>
+      <li><i data-lucide="star"></i> 4.9</li>
+    </ul>
+    <p class="muted">Butternut squash roasted with sage and garlic, finished with toasted seeds. Serves two.</p>
+    <span class="portion-label" id="portion">Portion</span>
+    <div class="portion" role="radiogroup" aria-labelledby="portion">
+      <label><input type="radio" name="portion" checked>Small</label>
+      <label><input type="radio" name="portion">Regular</label>
+      <label><input type="radio" name="portion">Family</label>
+    </div>
+    <label class="check"><input type="checkbox" checked> Add a slice of sourdough (+$2)</label>
+    <div class="row push">
+      <div class="stepper">
+        <button aria-label="Decrease"><i data-lucide="minus"></i></button>
+        1
+        <button aria-label="Increase"><i data-lucide="plus"></i></button>
+      </div>
+      <a class="btn btn-lg add" href="#home">Add for $11.50</a>
+    </div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

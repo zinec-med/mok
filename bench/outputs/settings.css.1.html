@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Northlane · Members</title>
+<style>
+:root{--blue:#2563eb;--soft:#eff6ff;--line:#e5e7eb;--text:#0f172a;--mute:#64748b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--text);background:#f8fafc;width:1280px;margin:auto;display:flex;min-height:100vh}
+svg{width:16px;height:16px;flex:none}
+aside{width:232px;background:#fff;border-right:1px solid var(--line);padding:20px 12px}
+.logo,nav a,.row,.btn,.field,.user{display:flex;align-items:center;gap:10px}
+.logo{font-size:17px;font-weight:700;padding:0 10px 22px}
+.mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#60a5fa,#1d4ed8);color:#fff;display:grid;place-items:center}
+nav a{padding:9px 10px;border-radius:8px;color:#475569;font-weight:500;margin-bottom:2px}
+nav a.on{background:var(--soft);color:var(--blue)}
+nav b{margin-left:auto;background:var(--blue);color:#fff;border-radius:99px;font-size:11px;min-width:18px;text-align:center}
+main{flex:1;padding:32px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:24px}
+h2{font-size:16px}
+p,small{color:var(--mute)}
+.bar{width:260px;height:6px;border-radius:9px;background:#dbeafe;margin-top:10px}
+.bar i{display:block;width:80%;height:100%;border-radius:9px;background:var(--blue)}
+.btn{font:600 14px inherit;font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;cursor:pointer}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:24px 0 16px}
+.tabs span{padding-bottom:10px;color:var(--mute);font-weight:500}
+.tabs .on{color:var(--blue);box-shadow:0 2px var(--blue)}
+.row{justify-content:space-between;margin-bottom:12px}
+.field{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;color:var(--mute)}
+.search{width:340px}
+input,select{border:0;outline:0;background:none;font:inherit;color:var(--text);width:100%}
+select{appearance:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:11px 20px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600;background:#f8fafc}
+tr:last-child td{border:0}
+.user b{display:block;font-weight:600}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--z));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#dcfce7;color:#15803d}
+.badge.off{background:#f1f5f9;color:#475569}
+.defaults{margin-top:24px;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:16px}
+label{display:block;font-weight:500}
+label .field{margin-top:6px}
+.toggle{display:flex;justify-content:space-between;align-items:center}
+.toggle input{appearance:none;width:38px;height:22px;border-radius:99px;background:#cbd5e1;position:relative;cursor:pointer}
+.toggle input::after{content:"";position:absolute;width:18px;height:18px;top:2px;left:2px;border-radius:50%;background:#fff;transition:.15s}
+.toggle input:checked{background:var(--blue)}
+.toggle input:checked::after{left:18px}
+footer{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo"><span class="mark"><i data-lucide="route"></i></span>Northlane</div>
+<nav>
+<a><i data-lucide="settings"></i>General</a>
+<a class="on" aria-current="page"><i data-lucide="users"></i>Members</a>
+<a><i data-lucide="credit-card"></i>Billing<b>1</b></a>
+<a><i data-lucide="shield"></i>Security</a>
+<a><i data-lucide="plug"></i>Integrations</a>
+</nav>
+</aside>
+<main>
+<header>
+<div><h1>Members</h1><p>8 of 10 seats used</p><div class="bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+<button class="btn primary"><i data-lucide="user-plus"></i>Invite people</button>
+</header>
+<div class="tabs"><span class="on">Active</span><span>Pending</span><span>Deactivated</span></div>
+<div class="row">
+<div class="field search"><i data-lucide="search"></i><input placeholder="Search by name or email"></div>
+<div class="field"><select aria-label="Role"><option>Role: All roles</option><option>Owner</option><option>Admin</option><option>Editor</option><option>Viewer</option></select><i data-lucide="chevron-down"></i></div>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>Name</th><th>Role</th><th>Last active</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><div class="user"><span class="av" style="--a:#f9a8d4;--z:#be185d">MT</span><div><b>Maya Torres</b><small>maya@northlane.io</small></div></div></td><td>Owner</td><td>Now</td><td><span class="badge">Active</span></td></tr>
+<tr><td><div class="user"><span class="av" style="--a:#93c5fd;--z:#1d4ed8">LP</span><div><b>Leo Park</b><small>leo@northlane.io</small></div></div></td><td>Admin</td><td>2 hours ago</td><td><span class="badge">Active</span></td></tr>
+<tr><td><div class="user"><span class="av" style="--a:#fcd34d;--z:#c2410c">AR</span><div><b>Ana Ruiz</b><small>ana@northlane.io</small></div></div></td><td>Editor</td><td>Yesterday</td><td><span class="badge">Active</span></td></tr>
+<tr><td><div class="user"><span class="av" style="--a:#6ee7b7;--z:#047857">SO</span><div><b>Sam Obi</b><small>sam@northlane.io</small></div></div></td><td>Viewer</td><td>3 weeks ago</td><td><span class="badge off">Inactive</span></td></tr>
+</tbody>
+</table>
+</div>
+<section class="card defaults">
+<h2>Defaults for new members</h2>
+<div class="grid">
+<label>Default role<span class="field"><select><option>Editor</option><option>Admin</option><option>Viewer</option></select><i data-lucide="chevron-down"></i></span></label>
+<label>Allowed email domain<span class="field"><input value="northlane.io"></span></label>
+<label class="toggle">Require two-factor login<input type="checkbox" role="switch" checked></label>
+<label class="toggle">Let members invite others<input type="checkbox" role="switch"></label>
+</div>
+<footer><button class="btn">Cancel</button><button class="btn primary">Save changes</button></footer>
+</section>
+</main>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons()</script>
+</body>
+</html>

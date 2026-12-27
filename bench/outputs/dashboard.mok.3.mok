@@ -1,0 +1,59 @@
+theme teal
+@ 1440x900: Orders
+row stretch g0
+ aside
+  row: {package 22 pri} **Parcelwise**
+  menu:
+   {layout-dashboard} Overview
+   *{shopping-bag} Orders {badge: 24}
+   {truck} Shipments
+   {users} Customers
+   {chart-column} Reports
+  spacer
+  row
+   av 36: Mara Lindqvist
+   col g0
+    b: Mara Lindqvist
+    note: Warehouse lead
+ main
+  split wrap
+   col
+    # Orders
+    mut: 24 waiting to be packed before 16:00
+   row
+    input w240: {search} Search orders
+    btn sec: {download} Export
+    btn: {plus} New order
+  def stat
+   card
+    split
+     note: $1
+     {$2 18 pri}
+    big: $3
+    small $5: $4
+  grid cols4
+   stat*
+    Revenue today | banknote | $18,420 | +12% on last Friday | ok
+    Orders | shopping-bag | 312 | +4% on last Friday | ok
+    Late shipments | clock | 7 | 3 more than yesterday | err
+    Returns | undo-2 | 1.8% | Same as last week | mut
+  grid cols2,1fr
+   card
+    split
+     b: Orders per day
+     seg: *Week | Month | Year
+    chart bar h220 x="Mon Tue Wed Thu Fri Sat Sun": 210 248 232 291 312 188 142
+   card
+    b: Sales channels
+    chart donut: Web shop 54 | Marketplace 27 | Retail 19
+  card
+   split
+    b: Latest orders
+    a: View all
+   def who
+    row: {av 28: $1} $1
+   table: Order | Customer | Status | Ships | >Total
+    #4821 | {who: Jonas Weber} | {badge info: Packing} | Today | $248.00
+    #4820 | {who: Aiko Tanaka} | {badge ok: Shipped} | Today | $96.50
+    #4819 | {who: Priya Nair} | {badge err: Address issue} | On hold | $1,120.00
+    #4818 | {who: Tom Okafor} | {badge ok: Shipped} | Yesterday | $64.00

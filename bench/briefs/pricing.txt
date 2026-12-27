@@ -1,0 +1,6 @@
+Landing pricing page for "Relaybase", a support inbox. Indigo theme. Must work at 1280 and at 390 wide.
+Header: logo with layers icon, links Product Integrations Pricing (active) Docs (hidden on phones), buttons Sign in and Book a demo.
+Hero centered: badge "14-day free trial on every plan", heading "Pricing that grows with your support team", text "Start free, upgrade when your inbox gets busy.", Monthly/Yearly switch (Yearly active) with badge Save 20%.
+Three plan cards (one column on phones). Starter $0 per month, "For small teams", button Start with Starter, features: 1 shared inbox, 500 conversations a month, Email and live chat. Team $24 per seat / month, badge Most popular, highlighted border, "For growing teams", button Start free trial, features: Unlimited inboxes, 10,000 conversations a month, Automation rules, Slack and Jira. Business $56 per seat / month, "For larger organisations", button Talk to sales, features: Everything in Team, Unlimited conversations, SAML SSO, Audit log. Features have check icons.
+FAQ in two columns (one on phones): What happens when my trial ends? You move to Starter automatically. | Can I change plans later? Yes, upgrades apply right away. | What counts as a conversation? One thread with one customer. | How can I pay? All major credit cards.
+Footer: © 2026 Relaybase, links Terms Privacy Status.

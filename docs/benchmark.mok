@@ -1,0 +1,18 @@
+theme indigo
+def bar_
+ row g16
+  w130 b: $1
+  box fill h26
+   box h26 r6 $2
+  w70 tr b num: $3
+  w50 tr note: $4
+@ 880: Benchmark
+col p32 g18
+ col
+  ## Tokens to write the same five mocks
+  note: Claude tokens, average per sample, all five briefs added up. Lower is better.
+ bar_*
+  mok | bg-pri w206/1000 | 3,613 | 1x
+  Tailwind | bg-slate300 w907/1000 | 15,933 | 4.4x
+  React + Tailwind | bg-slate300 w950/1000 | 16,684 | 4.6x
+  HTML + CSS | bg-slate300 w1/1 | 17,568 | 4.9x

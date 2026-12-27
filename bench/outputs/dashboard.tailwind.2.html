@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Parcelwise · Orders</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style type="text/tailwindcss">
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-xs; }
+  .btn { @apply flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium; }
+}
+</style>
+</head>
+<body class="min-w-[1440px] bg-slate-50 text-slate-900 antialiased">
+<div class="flex min-h-screen">
+  <aside class="flex w-60 shrink-0 flex-col bg-teal-950 p-4 text-teal-100">
+    <div class="flex items-center gap-3 px-2 py-2 text-lg font-semibold text-white">
+      <span class="grid size-9 place-items-center rounded-lg bg-teal-500"><i data-lucide="package" class="size-5"></i></span>Parcelwise
+    </div>
+    <nav id="nav" class="mt-6 space-y-1 text-sm font-medium"></nav>
+    <div class="mt-auto flex items-center gap-3 border-t border-teal-800 px-2 pt-4">
+      <span class="grid size-10 place-items-center rounded-full bg-teal-200 text-sm font-semibold text-teal-900">ML</span>
+      <div><p class="text-sm font-medium text-white">Mara Lindqvist</p><p class="text-xs text-teal-300">Warehouse lead</p></div>
+    </div>
+  </aside>
+
+  <main class="flex-1 space-y-6 p-8">
+    <header class="flex items-center justify-between">
+      <div><h1 class="text-2xl font-semibold">Orders</h1><p class="text-sm text-slate-500">24 waiting to be packed before 16:00</p></div>
+      <div class="flex gap-3">
+        <label class="card flex h-10 w-72 items-center gap-2 !rounded-lg px-3 text-slate-400">
+          <i data-lucide="search" class="size-4"></i><input placeholder="Search orders" class="w-full text-sm text-slate-900 outline-none">
+        </label>
+        <button class="btn border border-slate-200 bg-white"><i data-lucide="download" class="size-4"></i>Export</button>
+        <button class="btn bg-teal-600 text-white hover:bg-teal-700"><i data-lucide="plus" class="size-4"></i>New order</button>
+      </div>
+    </header>
+
+    <section id="stats" class="grid grid-cols-4 gap-4"></section>
+
+    <section class="grid grid-cols-3 gap-4">
+      <div class="card col-span-2 p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-semibold">Orders per day</h2>
+          <div class="flex rounded-lg bg-slate-100 p-1 text-xs font-medium text-slate-500">
+            <button class="rounded-md bg-white px-3 py-1 text-teal-700 shadow-xs">Week</button>
+            <button class="px-3 py-1">Month</button>
+            <button class="px-3 py-1">Year</button>
+          </div>
+        </div>
+        <div id="bars" class="mt-5 flex h-56 items-end gap-6 border-b border-slate-200 px-2"></div>
+        <div id="days" class="mt-2 flex gap-6 px-2 text-center text-xs text-slate-500"></div>
+      </div>
+      <div class="card p-5">
+        <h2 class="font-semibold">Sales channels</h2>
+        <div class="mx-auto mt-6 grid size-44 place-items-center rounded-full bg-[conic-gradient(var(--color-teal-700)_0_54%,var(--color-teal-400)_54%_81%,var(--color-teal-200)_81%_100%)]">
+          <div class="grid size-28 place-items-center rounded-full bg-white text-center"><div><p class="text-2xl font-semibold">54%</p><p class="text-xs text-slate-500">Web shop</p></div></div>
+        </div>
+        <ul id="legend" class="mt-6 space-y-2 text-sm"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="flex items-center justify-between px-5 py-4">
+        <h2 class="font-semibold">Latest orders</h2>
+        <a href="#" class="flex items-center gap-1 text-sm font-medium text-teal-700">View all<i data-lucide="arrow-right" class="size-4"></i></a>
+      </div>
+      <table class="w-full text-left text-sm">
+        <thead class="border-y border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+          <tr class="*:px-5 *:py-3 *:font-medium"><th>Order</th><th>Customer</th><th>Status</th><th>Ships</th><th class="text-right">Total</th></tr>
+        </thead>
+        <tbody id="rows" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script>
+const fill = (id, list, fn) => document.getElementById(id).innerHTML = list.map(fn).join('');
+const icon = (n, c = 'size-4') => `<i data-lucide="${n}" class="${c}"></i>`;
+
+fill('nav', [['layout-dashboard','Overview'],['shopping-bag','Orders',24],['truck','Shipments'],['users','Customers'],['chart-column','Reports']], ([i, t, n]) =>
+  `<a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 ${n ? 'bg-teal-800 text-white' : 'hover:bg-teal-900'}">${icon(i)}${t}${n ? `<span class="ml-auto rounded-full bg-teal-400 px-2 text-xs font-semibold text-teal-950">${n}</span>` : ''}</a>`);
+
+fill('stats', [
+  ['Revenue today','$18,420','+12% on last Friday','banknote','text-emerald-600'],
+  ['Orders','312','+4% on last Friday','shopping-bag','text-emerald-600'],
+  ['Late shipments','7','3 more than yesterday','clock-alert','text-rose-600'],
+  ['Returns','1.8%','Same as last week','undo-2','text-slate-500']
+], ([t, v, s, i, c]) => `<div class="card p-5"><div class="flex items-center justify-between text-sm text-slate-500">${t}<span class="rounded-lg bg-teal-50 p-2 text-teal-700">${icon(i)}</span></div><p class="mt-1 text-3xl font-semibold">${v}</p><p class="mt-1 text-xs font-medium ${c}">${s}</p></div>`);
+
+const week = [['Mon',210],['Tue',248],['Wed',232],['Thu',291],['Fri',312],['Sat',188],['Sun',142]];
+fill('bars', week, ([d, v]) => `<div class="flex h-full flex-1 flex-col items-center justify-end gap-1"><span class="text-xs font-medium text-slate-600">${v}</span><div class="w-full max-w-14 rounded-t-md ${d === 'Fri' ? 'bg-teal-700' : 'bg-teal-400'}" style="height:${v / 340 * 100}%"></div></div>`);
+fill('days', week, ([d]) => `<span class="flex-1">${d}</span>`);
+
+fill('legend', [['Web shop',54,'bg-teal-700'],['Marketplace',27,'bg-teal-400'],['Retail',19,'bg-teal-200']], ([t, v, c]) =>
+  `<li class="flex items-center gap-2"><span class="size-3 rounded-full ${c}"></span>${t}<span class="ml-auto font-semibold">${v}%</span></li>`);
+
+const badge = { Packing: 'bg-amber-100 text-amber-800', Shipped: 'bg-emerald-100 text-emerald-800', 'Address issue': 'bg-rose-100 text-rose-800' };
+fill('rows', [
+  [4821,'Jonas Weber','Packing','Today','$248.00','from-sky-400 to-indigo-500'],
+  [4820,'Aiko Tanaka','Shipped','Today','$96.50','from-pink-400 to-rose-500'],
+  [4819,'Priya Nair','Address issue','On hold','$1,120.00','from-amber-400 to-orange-500'],
+  [4818,'Tom Okafor','Shipped','Yesterday','$64.00','from-teal-400 to-emerald-600']
+], ([id, n, s, d, t, g]) => `<tr class="*:px-5 *:py-3"><td class="font-medium">#${id}</td><td><div class="flex items-center gap-3"><span class="grid size-8 place-items-center rounded-full bg-linear-to-br ${g} text-xs font-semibold text-white">${n.split(' ').map(w => w[0]).join('')}</span>${n}</div></td><td><span class="rounded-full px-2.5 py-1 text-xs font-medium ${badge[s]}">${s}</span></td><td class="text-slate-500">${d}</td><td class="text-right font-medium tabular-nums">${t}</td></tr>`);
+
+lucide.createIcons();
+</script>
+</body>
+</html>

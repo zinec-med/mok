@@ -1,0 +1,58 @@
+theme indigo
+def plan
+ card p24 $6
+  split
+   large b: $1
+   badge pri: $7
+  row base g6
+   # $2
+   mut: $3
+  mut: $4
+  btn $8 full ->Pricing: $5
+  slot
+def feat
+ row: {check 16 pri} $1
+def faq
+ col
+  b: $1
+  mut: $2
+@ both: Pricing
+header
+ row: {layers 22 pri} **Relaybase**
+ nav <hide g24
+  a: Product
+  a: Integrations
+  a pri semi ->Pricing: Pricing
+  a: Docs
+ row
+  btn ghost: Sign in
+  btn: Book a demo
+section col mid tc g16 py56
+ badge pri: 14-day free trial on every plan
+ # Pricing that grows with your support team
+ large mut: Start free, upgrade when your inbox gets busy.
+ row center
+  seg: Monthly | *Yearly
+  badge ok: Save 20%
+section
+ grid cols3 <cols1 stretch
+  plan Starter | $0 | per month | For small teams | Start with Starter | | | sec
+   feat*: 1 shared inbox | 500 conversations a month | Email and live chat
+  plan Team | $24 | per seat / month | For growing teams | Start free trial | bd2 bd-pri sh2 | Most popular
+   feat*: Unlimited inboxes | 10,000 conversations a month | Automation rules | Slack and Jira
+  plan Business | $56 | per seat / month | For larger organisations | Talk to sales | | | sec
+   feat*: Everything in Team | Unlimited conversations | SAML SSO | Audit log
+section col g24 py56
+ ## Frequently asked questions
+ grid cols2 <cols1 g24
+  faq*
+   What happens when my trial ends? | You move to Starter automatically.
+   Can I change plans later? | Yes, upgrades apply right away.
+   What counts as a conversation? | One thread with one customer.
+   How can I pay? | All major credit cards.
+footer split wrap bt py24
+ note: © 2026 Relaybase
+ row g20
+  a mut: Terms
+  a mut: Privacy
+  a mut: Status

@@ -1,0 +1,77 @@
+theme #a3e635 dark
+@ phone: Home
+status
+main
+ split
+  row
+   av 40: Elena
+   col g0
+    note: Good morning,
+    b: Elena
+  btn ghost ->Home: {bell}
+ card
+  note: Total balance
+  # $12,480.50
+  small ok: {trending-up 14} +2.4% this month
+ def act
+  col center g6
+   btn sec round s56: {$1}
+   small: $2
+ split px8
+  act ->Send_money: send | Send
+  act: hand-coins | Request
+  act: plus | Top up
+  act: ellipsis | More
+ card
+  b: Spending
+  chart area h120 x="Jan Feb Mar Apr May Jun": 820 940 760 1100 980 870
+ split
+  ### Recent
+  a: See all
+ def tx
+  split
+   row g12
+    box s40 round soft center: {$1}
+    col g0
+     b: $2
+     note: $3
+   semi $5: $4
+ tx*
+  shopping-basket | Greenmarket | Groceries | -$48.20
+  briefcase | Salary | Income | +$3,200.00 | ok
+  train-front | Metro pass | Transport | -$64.00
+  zap | Lumen Energy | Bills | -$82.15
+bar: *{house} Home | {credit-card} Cards | {chart-pie} Stats | {user} Profile
+@ phone: Send money
+status
+main
+ row
+  btn ghost ->Home: {arrow-left}
+  ## Send money
+ def person
+  col center g6
+   av 56: $1
+   small: $1
+ split px8
+  person*: Ann Lee | Bo Kim | Cy Diaz | Di Moss
+ card
+  split
+   row g12
+    av 40: Ann Lee
+    col g0
+     b: Ann Lee
+     note: Checking ··4821
+   a: Change
+ col center py16
+  big t48/56: $250.00
+  note: Available $12,480.50
+ input: Add a note
+ card
+  split
+   mut: Fee
+   semi: Free
+  split
+   mut: Arrives
+   semi: Today
+ spacer
+ btn lg full ->Home: Send $250.00

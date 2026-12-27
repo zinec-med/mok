@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm next door</title>
+<style>
+:root{--o:#e8641b;--od:#b84a0c;--ink:#2a1b12;--mut:#7d6a5e;--bg:#fffaf6;--line:#f0e2d7;--soft:#fdeee2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);background:#f3e7dd;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;padding:32px 16px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+svg{width:20px;height:20px;flex:none}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px #5a2a0a33;scroll-margin:16px}
+.scroll{flex:1;overflow-y:auto;min-height:0;scrollbar-width:none}
+.pad{padding:0 20px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.mut{color:var(--mut);font-size:13px}
+.status{padding:14px 26px 8px;font-weight:600;font-size:14px}
+.status .row{gap:6px}
+.status svg{width:16px;height:16px}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.8px}
+h2{font-size:20px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;height:54px;border-radius:16px;background:var(--o);color:#fff;font-weight:700}
+.ghost{background:none;color:var(--od);border:1.5px solid var(--line)}
+.ph{position:relative;background:var(--g)}
+.squash{--g:radial-gradient(circle at 50% 55%,#ffd27a 0 8%,#f29a2e 9% 24%,#d86a14 25% 30%,#fbeadb 31% 37%,transparent 38%),linear-gradient(135deg,#8a4a24,#4e2a16)}
+.tart{--g:radial-gradient(circle at 38% 45%,#e2422b 0 11%,transparent 12%),radial-gradient(circle at 62% 58%,#f06a2f 0 12%,transparent 13%),radial-gradient(circle,#f2c46b 0 34%,#c98b3a 35% 39%,transparent 40%),linear-gradient(135deg,#6d7f45,#3c4a28)}
+.loaf{--g:radial-gradient(ellipse 36% 26% at 50% 55%,#f3c275 0 55%,#c07a32 80% 98%,transparent 100%),linear-gradient(135deg,#d9c3a5,#9c7d5c)}
+.hero{height:500px;--g:radial-gradient(circle at 76% 22%,#fff1c4 0 7%,#ffd27a66 8% 14%,transparent 15%),radial-gradient(ellipse 90% 34% at 12% 86%,#6f8a35 0 99%,transparent 100%),radial-gradient(ellipse 100% 40% at 90% 92%,#8fa23f 0 99%,transparent 100%),radial-gradient(ellipse 80% 30% at 62% 68%,#c9792b 0 99%,transparent 100%),linear-gradient(#f28a3c,#ffc37a 55%,#56702a 80%)}
+.welcome{display:flex;flex-direction:column;gap:12px;padding:26px 24px 30px;flex:1}
+.welcome p{color:var(--mut);font-size:16px}
+.welcome .btn:first-of-type{margin-top:auto}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--od);display:grid;place-items:center;font-weight:700}
+.search{height:50px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:16px 0 14px;color:var(--mut)}
+.search input{border:0;outline:0;flex:1;background:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips label span,.seg label span{display:block;cursor:pointer;text-align:center}
+.chips span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600}
+input[type=radio]{position:absolute;opacity:0}
+.chips input:checked+span{background:var(--o);border-color:var(--o);color:#fff}
+input:focus-visible+span{outline:2px solid var(--od)}
+.head{margin:20px 0 12px}
+.link{color:var(--od);font-weight:600;font-size:14px}
+.card{display:flex;gap:12px;padding:10px;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:18px;position:relative}
+.card .ph{width:96px;height:96px;border-radius:12px;flex:none}
+.card .info{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.card h3{font-size:16px}
+.cover{position:absolute;inset:0;border-radius:18px}
+.star{fill:#f5a623;color:#f5a623;width:15px;height:15px}
+.rate{gap:4px;font-size:13px;font-weight:700}
+.add{position:relative;align-self:flex-end;width:36px;height:36px;border-radius:12px;background:var(--o);color:#fff;display:grid;place-items:center}
+nav{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px 22px;border-top:1px solid var(--line);background:#fff}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mut)}
+nav a.on{color:var(--o);font-weight:700}
+.dish{height:330px}
+.over{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between}
+.round{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.fav[aria-pressed=true] svg{fill:var(--o);color:var(--o)}
+.body{padding:20px 20px 16px;display:flex;flex-direction:column;gap:14px}
+.body h2{font-size:26px}
+.badge{display:flex;align-items:center;gap:5px;background:#e8f3dc;color:#44701f;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}
+.badge svg{width:15px;height:15px}
+.facts{justify-content:space-around;padding:12px;background:var(--soft);border-radius:14px;font-weight:600;font-size:14px}
+.facts .row{gap:6px}
+.facts svg{color:var(--o);width:18px;height:18px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:14px;padding:4px;margin-top:6px}
+.seg span{padding:9px;border-radius:11px;font-weight:600;font-size:14px}
+.seg input:checked+span{background:var(--o);color:#fff}
+.check input{width:20px;height:20px;accent-color:var(--o)}
+footer{display:flex;gap:12px;padding:12px 20px 26px;border-top:1px solid var(--line);background:#fff}
+.qty{border:1.5px solid var(--line);border-radius:16px;padding:0 6px;gap:4px}
+.qty button{width:34px;height:40px;display:grid;place-items:center}
+.qty output{min-width:18px;text-align:center;font-weight:700}
+footer .btn{flex:1}
+</style>
+</head>
+<body>
+
+<section class="phone" id="welcome">
+<div class="ph hero"></div>
+<div class="welcome">
+<h1>Dinner from the farm next door</h1>
+<p>Order by noon and eat what was picked this morning.</p>
+<a class="btn" href="#home">Get started</a>
+<button class="btn ghost">I have an account</button>
+</div>
+</section>
+
+<section class="phone" id="home">
+<div class="status row between"><span>9:41</span><span class="row"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+<div class="scroll pad">
+<header class="row between" style="margin-top:8px">
+<div><div class="mut">Deliver to</div><div class="row" style="gap:5px;font-weight:700;font-size:17px"><i data-lucide="map-pin" style="color:var(--o)"></i>14 Orchard Lane</div></div>
+<div class="avatar" role="img" aria-label="Nadia Rahman" title="Nadia Rahman">NR</div>
+</header>
+<label class="search row"><i data-lucide="search"></i><input type="search" placeholder="Tomatoes, stew, bread"></label>
+<div class="chips">
+<label><input type="radio" name="f" checked><span>All</span></label>
+<label><input type="radio" name="f"><span>Vegetables</span></label>
+<label><input type="radio" name="f"><span>Stews</span></label>
+<label><input type="radio" name="f"><span>Bakery</span></label>
+<label><input type="radio" name="f"><span>Dairy</span></label>
+</div>
+<div class="row between head"><h2>Near you</h2><a class="link" href="#home">See all</a></div>
+<article class="card">
+<div class="ph squash"></div>
+<div class="info"><h3>Roast squash soup</h3><div class="mut">Hillcrest Farm, 25 min</div><div class="row rate"><i data-lucide="star" class="star"></i>4.9 <span class="mut">(212)</span></div></div>
+<a class="cover" href="#dish" aria-label="Roast squash soup"></a>
+<button class="add" aria-label="Add Roast squash soup"><i data-lucide="plus"></i></button>
+</article>
+<article class="card">
+<div class="ph tart"></div>
+<div class="info"><h3>Tomato galette</h3><div class="mut">Three Oaks, 35 min</div><div class="row rate"><i data-lucide="star" class="star"></i>4.7 <span class="mut">(98)</span></div></div>
+<a class="cover" href="#dish" aria-label="Tomato galette"></a>
+<button class="add" aria-label="Add Tomato galette"><i data-lucide="plus"></i></button>
+</article>
+<article class="card">
+<div class="ph loaf"></div>
+<div class="info"><h3>Buttermilk loaf</h3><div class="mut">Mill Road Bakery, 20 min</div><div class="row rate"><i data-lucide="star" class="star"></i>4.8 <span class="mut">(340)</span></div></div>
+<a class="cover" href="#dish" aria-label="Buttermilk loaf"></a>
+<button class="add" aria-label="Add Buttermilk loaf"><i data-lucide="plus"></i></button>
+</article>
+</div>
+<nav>
+<a class="on" href="#home"><i data-lucide="house"></i>Home</a>
+<a href="#home"><i data-lucide="compass"></i>Browse</a>
+<a href="#home"><i data-lucide="shopping-basket"></i>Basket</a>
+<a href="#home"><i data-lucide="user"></i>You</a>
+</nav>
+</section>
+
+<section class="phone" id="dish">
+<div class="scroll">
+<div class="ph squash dish">
+<div class="over"><a class="round" href="#home" aria-label="Back"><i data-lucide="arrow-left"></i></a><button class="round fav" aria-label="Favorite" aria-pressed="false"><i data-lucide="heart"></i></button></div>
+</div>
+<div class="body">
+<div class="row between"><div><h2>Roast squash soup</h2><div class="mut">Hillcrest Farm, 25 min</div></div><span class="badge"><i data-lucide="leaf"></i>Vegan</span></div>
+<div class="row facts"><span class="row"><i data-lucide="flame"></i>320 kcal</span><span class="row"><i data-lucide="clock"></i>25 min</span><span class="row"><i data-lucide="star"></i>4.9</span></div>
+<p>Butternut squash roasted with sage and garlic. Serves two.</p>
+<div><strong>Portion</strong>
+<div class="seg">
+<label><input type="radio" name="p" checked><span>Small</span></label>
+<label><input type="radio" name="p"><span>Regular</span></label>
+<label><input type="radio" name="p"><span>Family</span></label>
+</div>
+</div>
+<label class="row check"><input type="checkbox" id="bread">Add a slice of sourdough (+$2)</label>
+</div>
+</div>
+<footer>
+<div class="row qty"><button data-step="-1" aria-label="Decrease"><i data-lucide="minus"></i></button><output id="n">1</output><button data-step="1" aria-label="Increase"><i data-lucide="plus"></i></button></div>
+<button class="btn" id="total">Add for $11.50</button>
+</footer>
+</section>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+lucide.createIcons();
+const $=s=>document.querySelector(s);
+let n=1;
+const update=()=>{$('#n').value=n;$('#total').textContent=`Add for $${(n*(11.5+($('#bread').checked?2:0))).toFixed(2)}`};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{n=Math.max(1,n+ +b.dataset.step);update()});
+$('#bread').onchange=update;
+$('.fav').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!=='true');
+</script>
+</body>
+</html>

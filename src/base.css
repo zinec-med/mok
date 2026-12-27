@@ -4,9 +4,13 @@
 :where(.mok) *{box-sizing:border-box;margin:0;padding:0;position:relative}
 :where(.mok) :is(button,input,textarea){font:inherit;color:inherit;background:none;border:0;outline:0;text-align:inherit}
 .fr{display:flex;flex-direction:column;width:100%}
-.row,nav,header,footer{display:flex;align-items:center}.col,main,aside,section,form,.card{display:flex;flex-direction:column}.row,.col,.grid,.card,main,section{min-width:0}.grid{display:grid}
+.row,nav,header,footer{display:flex;align-items:center}.col,main,aside,section,form,.card{display:flex;flex-direction:column}.row,.col,.grid,.card,main,section{min-width:0}.grid{display:grid;gap:16px}.row{gap:10px}.col{gap:4px}.card{gap:12px}nav{gap:24px}header,footer{gap:16px;justify-content:space-between}.split{justify-content:space-between}
+main{flex:1 1 0;padding:24px;gap:16px}.shell{align-items:stretch;flex:1 0 auto;gap:0}.shell>aside{width:232px;flex-shrink:0;padding:16px;gap:16px;background:var(--card);border-right:1px solid var(--line)}.shell>*~aside{border-right:0;border-left:1px solid var(--line)}
+.fr>:is(section,header,footer){padding:16px max(24px,50% - 560px)}.fr>section{padding-top:64px;padding-bottom:64px;gap:20px}
+.fr>.img{border-radius:0}header>.split,footer>.split{flex:1}@container (max-width:600px){main{padding:12px 20px 20px}.fr>:is(section,header,footer){padding-left:20px;padding-right:20px}.fr>section{padding-top:40px;padding-bottom:40px}}
 h1,h2,h3,h4,h5,h6{font-family:var(--head);font-weight:700;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}h1{font-size:32px}h2{font-size:24px}h3{font-size:18px}h4{font-size:16px}h5,h6{font-size:14px}
 a{color:var(--pri);text-decoration:none;cursor:pointer}small{font-size:12px;color:var(--mut)}hr{border:0;border-top:1px solid var(--line);align-self:stretch;flex-shrink:0}.vr{width:1px;align-self:stretch;background:var(--line);flex-shrink:0}
+:is(nav,footer) a{color:inherit}
 ul,ol{padding-left:18px;display:flex;flex-direction:column;gap:6px}code{font-family:var(--mono);font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px}pre{font:12.5px/1.6 var(--mono);background:var(--soft);padding:14px 16px;border-radius:var(--r);overflow:auto;white-space:pre}
 nav>.on,.row>.on{color:var(--pri)}.spacer{flex:1 1 0}.go{cursor:pointer}
 .i{width:1.2em;height:1.2em;flex-shrink:0;display:inline-block;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.i.solo{font-size:17px}

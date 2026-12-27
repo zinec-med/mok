@@ -1,6 +1,6 @@
 [package]
 name = "mok"
-version = "0.2.0"
+version = "0.3.0"
 rust-version = "1.85"
 edition = "2021"
 description = "A token-efficient markdown-like language for UI mocks, made for AI to write"

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relaybase Pricing</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#4f46e5;--pd:#3730a3;--ps:#eef2ff;--t:#111827;--m:#6b7280;--l:#e5e7eb}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t);background:#fff}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--l)}
+header .w,footer .w,nav,.actions,.logo,.switch,li{display:flex;align-items:center}
+header .w{height:68px;gap:32px}
+.logo{gap:8px;font-weight:700;font-size:18px}
+.logo svg{color:var(--p)}
+nav{gap:24px;font-size:14px;color:var(--m)}
+nav .on{color:var(--p);font-weight:600}
+.actions{gap:8px;margin-left:auto}
+.btn{display:inline-block;padding:9px 16px;border:1px solid var(--l);border-radius:8px;background:#fff;color:var(--t);font:600 14px system-ui,sans-serif;text-align:center;white-space:nowrap;cursor:pointer}
+.btn.fill{background:var(--p);border-color:var(--p);color:#fff}
+.btn.fill:hover{background:var(--pd)}
+.ghost{border-color:transparent}
+.hero{text-align:center;padding-top:64px;padding-bottom:40px;background:linear-gradient(var(--ps),#fff)}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#e0e7ff;color:var(--pd);font-size:12px;font-weight:600}
+h1{font-size:46px;line-height:1.15;letter-spacing:-.03em;max-width:700px;margin:16px auto}
+.hero p{color:var(--m);font-size:18px}
+.switch{justify-content:center;gap:12px;margin-top:28px}
+.seg{display:flex;padding:4px;border:1px solid var(--l);border-radius:10px;background:#fff}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:7px;font:600 14px system-ui,sans-serif;color:var(--m);cursor:pointer}
+.seg .on{background:var(--p);color:#fff}
+.plans,.faq{display:grid;gap:24px}
+.plans{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;display:flex;flex-direction:column;padding:28px;border:1px solid var(--l);border-radius:16px}
+.card.hi{border:2px solid var(--p);box-shadow:0 16px 40px #4f46e526}
+.hi .badge{position:absolute;top:-13px;left:24px;background:var(--p);color:#fff}
+h2{font-size:18px}
+.sub,.unit{color:var(--m);font-size:14px}
+.price{margin:20px 0}
+.price b{font-size:44px;letter-spacing:-.03em;margin-right:6px}
+ul{list-style:none;margin-top:24px;font-size:14px}
+li{gap:10px;margin-top:12px}
+li svg{width:18px;height:18px;flex:none;color:var(--p)}
+section.w.q{padding-top:80px;padding-bottom:72px}
+.q>h2{font-size:28px;text-align:center;margin-bottom:32px}
+.faq{grid-template-columns:1fr 1fr;gap:28px 48px}
+.faq h3{font-size:16px}
+.faq p{color:var(--m);margin-top:4px}
+footer{border-top:1px solid var(--l);font-size:14px;color:var(--m)}
+footer .w{justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;padding-bottom:24px}
+footer nav{gap:20px}
+@media(max-width:760px){
+.w{padding:0 16px}
+header .w{gap:12px}
+header nav{display:none}
+.logo{font-size:16px;gap:6px}
+.actions{gap:2px}
+.actions .btn{padding:8px 10px;font-size:13px}
+.hero{padding-top:44px}
+h1{font-size:34px}
+.plans,.faq{grid-template-columns:1fr}
+section.w.q{padding-top:56px;padding-bottom:48px}
+}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#"><i data-lucide="layers"></i>Relaybase</a>
+<nav><a href="#">Product</a><a href="#">Integrations</a><a class="on" href="#" aria-current="page">Pricing</a><a href="#">Docs</a></nav>
+<div class="actions"><a class="btn ghost" href="#">Sign in</a><a class="btn fill" href="#">Book a demo</a></div>
+</div></header>
+<main>
+<div class="hero"><div class="w">
+<span class="badge">14-day free trial on every plan</span>
+<h1>Pricing that grows with your support team</h1>
+<p>Start free, upgrade when your inbox gets busy.</p>
+<div class="switch"><div class="seg"><button aria-pressed="false">Monthly</button><button class="on" aria-pressed="true">Yearly</button></div><span class="badge">Save 20%</span></div>
+</div></div>
+<section class="w plans">
+<article class="card">
+<h2>Starter</h2><p class="sub">For small teams</p>
+<div class="price"><b>$0</b><span class="unit">per month</span></div>
+<a class="btn" href="#">Start with Starter</a>
+<ul><li><i data-lucide="check"></i>1 shared inbox</li><li><i data-lucide="check"></i>500 conversations a month</li><li><i data-lucide="check"></i>Email and live chat</li></ul>
+</article>
+<article class="card hi">
+<span class="badge">Most popular</span>
+<h2>Team</h2><p class="sub">For growing teams</p>
+<div class="price"><b>$24</b><span class="unit">per seat / month</span></div>
+<a class="btn fill" href="#">Start free trial</a>
+<ul><li><i data-lucide="check"></i>Unlimited inboxes</li><li><i data-lucide="check"></i>10,000 conversations a month</li><li><i data-lucide="check"></i>Automation rules</li><li><i data-lucide="check"></i>Slack and Jira</li></ul>
+</article>
+<article class="card">
+<h2>Business</h2><p class="sub">For larger organisations</p>
+<div class="price"><b>$56</b><span class="unit">per seat / month</span></div>
+<a class="btn" href="#">Talk to sales</a>
+<ul><li><i data-lucide="check"></i>Everything in Team</li><li><i data-lucide="check"></i>Unlimited conversations</li><li><i data-lucide="check"></i>SAML SSO</li><li><i data-lucide="check"></i>Audit log</li></ul>
+</article>
+</section>
+<section class="w q">
+<h2>FAQ</h2>
+<div class="faq">
+<div><h3>What happens when my trial ends?</h3><p>You move to Starter automatically.</p></div>
+<div><h3>Can I change plans later?</h3><p>Yes, upgrades apply right away.</p></div>
+<div><h3>What counts as a conversation?</h3><p>One thread with one customer.</p></div>
+<div><h3>How can I pay?</h3><p>All major credit cards.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="w"><span>© 2026 Relaybase</span><nav><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Status</a></nav></div></footer>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons()</script>
+</body>
+</html>

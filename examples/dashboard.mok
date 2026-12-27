@@ -1,57 +1,59 @@
-theme pri#0f766e r8
-def stat
- card g4 w-fill p18
-  row between c-mut t13: $1 {$4 16}
-  t28 bold num: $2
-  t13 c-mut: $3
-@ desktop bg-soft: Orders
-row stretch h-fill
- aside w232 bg-card br p14 g18
-  row g10 p6
-   box s28 r8 bg-pri center c-white: {package 16}
-   b t16: Parcelwise
-  menu
-   {house} Overview
-   *{inbox} Orders {badge: 24}
+theme teal
+@ 1440x900: Orders
+row stretch g0
+ aside
+  row: {package 22 pri} **Parcelwise**
+  menu:
+   {layout-dashboard} Overview
+   *{shopping-bag} Orders {badge: 24}
    {truck} Shipments
    {users} Customers
    {chart-column} Reports
   spacer
-  row g10 p6
-   av: Mara Lindqvist
+  row
+   av 36: Mara Lindqvist
+   col g0
+    b: Mara Lindqvist
+    note: Warehouse lead
+ main
+  split wrap
    col
-    semi t13: Mara Lindqvist
-    small: Warehouse lead
- main fill p28 g20
-  row between
-   col g2
     # Orders
-    c-mut: 24 waiting to be packed before 16:00
-   row g10
+    mut: 24 waiting to be packed before 16:00
+   row
     input w240: {search} Search orders
     btn sec: {download} Export
     btn: {plus} New order
-  row g16 stretch
+  def stat
+   card
+    split
+     note: $1
+     {$2 18 pri}
+    big: $3
+    small $5: $4
+  grid cols4
    stat*
-    Revenue today | $18,420 | {c-ok semi: +12%} on last Friday | banknote
-    Orders | 312 | {c-ok semi: +4%} on last Friday | shopping-bag
-    Late shipments | 7 | {c-err semi: 3 more} than yesterday | clock
-    Returns | 1.8% | Same as last week | undo-2
-  row g16 stretch
-   card fill g12
-    row between
-     ### Orders per day
+    Revenue today | banknote | $18,420 | +12% on last Friday | ok
+    Orders | shopping-bag | 312 | +4% on last Friday | ok
+    Late shipments | clock | 7 | 3 more than yesterday | err
+    Returns | undo-2 | 1.8% | Same as last week | mut
+  grid cols2,1fr
+   card
+    split
+     b: Orders per day
      seg: *Week | Month | Year
-    chart bar h210 x="Mon Tue Wed Thu Fri Sat Sun": 210 248 232 291 312 188 142
-   card w360 g16
-    ### Sales channels
+    chart bar h220 x="Mon Tue Wed Thu Fri Sat Sun": 210 248 232 291 312 188 142
+   card
+    b: Sales channels
     chart donut: Web shop 54 | Marketplace 27 | Retail 19
-  card p0 clip
-   row between p16,20 bb
-    ### Latest orders
-    a t13 semi: View all
+  card
+   split
+    b: Latest orders
+    a: View all
+   def who
+    row: {av 28: $1} $1
    table: Order | Customer | Status | Ships | >Total
-    `#4821` | {av 28: Jonas Weber}Jonas Weber | {badge warn: Packing} | Today | $248.00
-    `#4820` | {av 28: Aiko Tanaka}Aiko Tanaka | {badge ok: Shipped} | Today | $96.50
-    `#4819` | {av 28: Priya Nair}Priya Nair | {badge err: Address issue} | On hold | $1,120.00
-    `#4818` | {av 28: Tom Okafor}Tom Okafor | {badge ok: Shipped} | Yesterday | $64.00
+    #4821 | {who: Jonas Weber} | {badge info: Packing} | Today | $248.00
+    #4820 | {who: Aiko Tanaka} | {badge ok: Shipped} | Today | $96.50
+    #4819 | {who: Priya Nair} | {badge err: Address issue} | On hold | $1,120.00
+    #4818 | {who: Tom Okafor} | {badge ok: Shipped} | Yesterday | $64.00

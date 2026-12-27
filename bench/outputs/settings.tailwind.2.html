@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Members · Northlane</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style type="text/tailwindcss">
+@layer components {
+  .nav { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100; }
+  .field { @apply flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-blue-500; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg px-4 py-2 font-medium; }
+  .primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+  .switch { @apply relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 transition checked:bg-blue-600 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition checked:after:translate-x-5; }
+}
+</style>
+</head>
+<body class="min-w-[1280px] bg-slate-50 text-sm text-slate-900 antialiased">
+<div class="flex min-h-screen">
+  <aside class="w-60 shrink-0 border-r border-slate-200 bg-white p-4">
+    <div class="mb-6 flex items-center gap-2 px-2 text-lg font-semibold">
+      <span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-blue-500 to-blue-800 text-white"><i data-lucide="navigation" class="size-4"></i></span>
+      Northlane
+    </div>
+    <nav class="space-y-1">
+      <a href="#" class="nav"><i data-lucide="settings" class="size-4"></i>General</a>
+      <a href="#" class="nav !bg-blue-50 font-medium !text-blue-700" aria-current="page"><i data-lucide="users" class="size-4"></i>Members</a>
+      <a href="#" class="nav"><i data-lucide="credit-card" class="size-4"></i>Billing<span class="ml-auto rounded-full bg-blue-600 px-2 text-xs font-medium text-white">1</span></a>
+      <a href="#" class="nav"><i data-lucide="shield" class="size-4"></i>Security</a>
+      <a href="#" class="nav"><i data-lucide="plug" class="size-4"></i>Integrations</a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-8">
+    <div class="mx-auto max-w-4xl space-y-6">
+      <header class="flex items-start justify-between">
+        <div>
+          <h1 class="text-2xl font-semibold">Members</h1>
+          <p class="mt-1 text-slate-500">8 of 10 seats used</p>
+          <div class="mt-3 h-2 w-64 rounded-full bg-slate-200" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Seats used">
+            <div class="h-full w-4/5 rounded-full bg-blue-600"></div>
+          </div>
+        </div>
+        <button class="btn primary"><i data-lucide="user-plus" class="size-4"></i>Invite people</button>
+      </header>
+
+      <section>
+        <div class="flex gap-6 border-b border-slate-200 font-medium text-slate-500">
+          <button class="-mb-px border-b-2 border-blue-600 pb-3 text-blue-700">Active</button>
+          <button class="pb-3 hover:text-slate-900">Pending</button>
+          <button class="pb-3 hover:text-slate-900">Deactivated</button>
+        </div>
+        <div class="my-4 flex justify-between">
+          <label class="field w-80"><i data-lucide="search" class="size-4 text-slate-400"></i><input class="w-full outline-none" placeholder="Search by name or email"></label>
+          <label class="field">
+            <span class="text-slate-500">Role:</span>
+            <select class="bg-transparent font-medium outline-none"><option>All roles</option><option>Owner</option><option>Admin</option><option>Editor</option><option>Viewer</option></select>
+          </label>
+        </div>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <table class="w-full text-left">
+            <thead class="border-b border-slate-200 bg-slate-50 text-xs text-slate-500">
+              <tr class="*:px-5 *:py-3 *:font-medium"><th>Name</th><th>Role</th><th>Last active</th><th>Status</th></tr>
+            </thead>
+            <tbody id="rows" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-6">
+        <h2 class="text-base font-semibold">Defaults for new members</h2>
+        <div class="mt-4 grid grid-cols-2 gap-4">
+          <label class="space-y-1.5"><span class="font-medium">Default role</span>
+            <span class="field"><select class="w-full bg-transparent outline-none"><option>Admin</option><option selected>Editor</option><option>Viewer</option></select></span>
+          </label>
+          <label class="space-y-1.5"><span class="font-medium">Allowed email domain</span>
+            <span class="field"><input class="w-full outline-none" value="northlane.io"></span>
+          </label>
+        </div>
+        <div class="mt-5 divide-y divide-slate-100 border-y border-slate-100">
+          <label class="flex items-center justify-between py-3">Require two-factor login<input type="checkbox" role="switch" class="switch" checked></label>
+          <label class="flex items-center justify-between py-3">Let members invite others<input type="checkbox" role="switch" class="switch"></label>
+        </div>
+        <div class="mt-5 flex justify-end gap-3">
+          <button class="btn border border-slate-300 hover:bg-slate-50">Cancel</button>
+          <button class="btn primary">Save changes</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+const members = [
+  ['Maya Torres', 'maya', 'Owner', 'Now', 'from-sky-400 to-blue-600'],
+  ['Leo Park', 'leo', 'Admin', '2 hours ago', 'from-indigo-400 to-violet-600'],
+  ['Ana Ruiz', 'ana', 'Editor', 'Yesterday', 'from-amber-400 to-rose-500'],
+  ['Sam Obi', 'sam', 'Viewer', '3 weeks ago', 'from-emerald-400 to-teal-600', true]
+];
+document.getElementById('rows').innerHTML = members.map(([name, user, role, seen, color, off]) => `
+  <tr class="*:px-5 *:py-3 hover:bg-slate-50">
+    <td><div class="flex items-center gap-3">
+      <span class="grid size-9 place-items-center rounded-full bg-gradient-to-br ${color} text-xs font-semibold text-white">${name.split(' ').map(w => w[0]).join('')}</span>
+      <div><div class="font-medium">${name}</div><div class="text-slate-500">${user}@northlane.io</div></div>
+    </div></td>
+    <td>${role}</td>
+    <td class="text-slate-500">${seen}</td>
+    <td><span class="rounded-full px-2.5 py-1 text-xs font-medium ${off ? 'bg-slate-100 text-slate-600' : 'bg-green-100 text-green-700'}">${off ? 'Inactive' : 'Active'}</span></td>
+  </tr>`).join('');
+lucide.createIcons();
+</script>
+</body>
+</html>

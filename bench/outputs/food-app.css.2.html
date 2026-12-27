@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food delivery mock</title>
+<style>
+:root{--o:#e8651a;--ink:#2b1d14;--mute:#7d6b5f;--bg:#fffaf5;--line:#f0e2d6;--soft:#fdeadb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:#f3e9df;display:flex;justify-content:center;padding:24px 0}
+.screen{display:none;width:390px;height:844px;background:var(--bg);border-radius:36px;overflow:hidden;flex-direction:column;position:relative;box-shadow:0 20px 50px #0002}
+.screen:target,#welcome{display:flex}
+body:has(.screen:target:not(#welcome)) #welcome{display:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+svg{width:20px;height:20px;flex:none}
+h1{font-size:32px;line-height:1.15}
+h2{font-size:19px}
+small,.mute{color:var(--mute);font-size:13px}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.btn{display:flex;justify-content:center;align-items:center;height:52px;border-radius:26px;background:var(--o);color:#fff;font-weight:700;border:0;cursor:pointer}
+.ghost{background:none;color:var(--o);border:1.5px solid var(--o)}
+.scroll{flex:1;overflow:auto;padding:0 20px 20px;display:flex;flex-direction:column;gap:16px}
+.scroll>*{flex:none}
+.photo{background:radial-gradient(circle at 70% 35%,#ffd27a 0 12%,transparent 13%),linear-gradient(170deg,#ffb46b,#f4813a 45%,#7f9a45 46%,#46682f)}
+.soup{background:radial-gradient(circle,#ffc04d 0 18%,#e8781c 34%,#fff3e4 36% 46%,transparent 47%),linear-gradient(135deg,#8a5a3b,#4d3022)}
+.tart{background:radial-gradient(circle at 40% 45%,#e5432f 0 12%,transparent 13%),radial-gradient(circle at 62% 58%,#f06a32 0 12%,transparent 13%),radial-gradient(circle,#f3c36b 0 42%,#c98a3d 43% 48%,transparent 49%),linear-gradient(135deg,#6f8552,#3f5233)}
+.loaf{background:radial-gradient(ellipse 34% 28% at 50% 52%,#f2bd6c,#b8702c 95%,transparent),linear-gradient(135deg,#eadac4,#bfa181)}
+.hero{height:430px;flex:none}
+.intro{flex:1;padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.intro p{color:var(--mute);font-size:17px;margin-bottom:auto}
+.status{height:44px;padding:0 26px;font-weight:700;font-size:14px;flex:none}
+.status svg{width:16px;height:16px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700}
+.pin{color:var(--o);width:18px}
+.search{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 14px;height:48px}
+.search input{border:0;outline:0;background:none;flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips label{flex:none}
+input[type=radio]{position:absolute;opacity:0}
+.chips span,.seg span{display:block;padding:8px 15px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:center}
+:checked+span{background:var(--o);border-color:var(--o);color:#fff;font-weight:600}
+:focus-visible+span{outline:2px solid var(--ink)}
+.link{color:var(--o);font-weight:600}
+.card{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;position:relative}
+.card>.pic{width:96px;height:96px;border-radius:14px;flex:none}
+.card>div:nth-child(2){flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.card h3{font-size:16px}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.star{color:#f5a300;fill:#f5a300;width:16px;height:16px}
+.round{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#fff;position:relative}
+.add{align-self:flex-end;background:var(--o);color:#fff;width:36px;height:36px}
+nav{display:flex;justify-content:space-around;padding:10px 0 22px;border-top:1px solid var(--line);background:#fff}
+nav a{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mute)}
+nav .on{color:var(--o);font-weight:700}
+.dish{height:300px;flex:none;padding:48px 20px}
+.dish .round{box-shadow:0 2px 8px #0003}
+.heart:active svg{fill:var(--o);color:var(--o)}
+#dish .scroll{padding-top:20px;gap:14px}
+.badge{background:#e5f2da;color:#3d6b22;border-radius:12px;padding:4px 12px;font-size:13px;font-weight:700}
+.facts{justify-content:space-around;background:var(--soft);border-radius:16px;padding:12px}
+.facts svg{color:var(--o)}
+.seg{display:flex;gap:8px;margin-top:8px}
+.seg label{flex:1}
+.check{accent-color:var(--o);width:20px;height:20px}
+footer{display:flex;gap:12px;padding:14px 20px 26px;border-top:1px solid var(--line);background:#fff}
+footer .btn{flex:1}
+.qty{background:var(--soft);border-radius:26px;padding:0 6px;font-weight:700}
+</style>
+</head>
+<body>
+<section class="screen" id="welcome">
+  <div class="hero photo" role="img" aria-label="Farm landscape"></div>
+  <div class="intro">
+    <h1>Dinner from the farm next door</h1>
+    <p>Order by noon and eat what was picked this morning.</p>
+    <a class="btn" href="#home">Get started</a>
+    <button class="btn ghost">I have an account</button>
+  </div>
+</section>
+
+<section class="screen" id="home">
+  <div class="row between status"><span>9:41</span><span class="row"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+  <div class="scroll">
+    <header class="row between">
+      <div><small>Deliver to</small><div class="row"><i class="pin" data-lucide="map-pin"></i><b>14 Orchard Lane</b></div></div>
+      <div class="avatar" title="Nadia Rahman" aria-label="Nadia Rahman">NR</div>
+    </header>
+    <label class="row search"><i data-lucide="search"></i><input type="search" placeholder="Tomatoes, stew, bread"></label>
+    <div class="chips">
+      <label><input type="radio" name="cat" checked><span>All</span></label>
+      <label><input type="radio" name="cat"><span>Vegetables</span></label>
+      <label><input type="radio" name="cat"><span>Stews</span></label>
+      <label><input type="radio" name="cat"><span>Bakery</span></label>
+      <label><input type="radio" name="cat"><span>Dairy</span></label>
+    </div>
+    <div class="row between"><h2>Near you</h2><a class="link" href="#home">See all</a></div>
+    <article class="card">
+      <div class="pic soup"></div>
+      <div><h3><a href="#dish">Roast squash soup</a></h3><small>Hillcrest Farm, 25 min</small><div class="row"><i class="star" data-lucide="star"></i><b>4.9</b><small>(212)</small></div></div>
+      <button class="round add" aria-label="Add Roast squash soup"><i data-lucide="plus"></i></button>
+    </article>
+    <article class="card">
+      <div class="pic tart"></div>
+      <div><h3><a href="#dish">Tomato galette</a></h3><small>Three Oaks, 35 min</small><div class="row"><i class="star" data-lucide="star"></i><b>4.7</b><small>(98)</small></div></div>
+      <button class="round add" aria-label="Add Tomato galette"><i data-lucide="plus"></i></button>
+    </article>
+    <article class="card">
+      <div class="pic loaf"></div>
+      <div><h3><a href="#dish">Buttermilk loaf</a></h3><small>Mill Road Bakery, 20 min</small><div class="row"><i class="star" data-lucide="star"></i><b>4.8</b><small>(340)</small></div></div>
+      <button class="round add" aria-label="Add Buttermilk loaf"><i data-lucide="plus"></i></button>
+    </article>
+  </div>
+  <nav>
+    <a class="on" href="#home"><i data-lucide="house"></i>Home</a>
+    <a href="#home"><i data-lucide="compass"></i>Browse</a>
+    <a href="#home"><i data-lucide="shopping-basket"></i>Basket</a>
+    <a href="#home"><i data-lucide="user"></i>You</a>
+  </nav>
+</section>
+
+<section class="screen" id="dish">
+  <div class="dish soup">
+    <div class="row between">
+      <a class="round" href="#home" aria-label="Back"><i data-lucide="arrow-left"></i></a>
+      <button class="round heart" aria-label="Favourite"><i data-lucide="heart"></i></button>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="row between"><div><h2>Roast squash soup</h2><small>Hillcrest Farm, 25 min</small></div><span class="badge">Vegan</span></div>
+    <div class="row facts">
+      <span class="row"><i data-lucide="flame"></i>320 kcal</span>
+      <span class="row"><i data-lucide="clock"></i>25 min</span>
+      <span class="row"><i data-lucide="star"></i>4.9</span>
+    </div>
+    <p class="mute">Butternut squash roasted with sage and garlic. Serves two.</p>
+    <div>
+      <b>Portion</b>
+      <div class="seg">
+        <label><input type="radio" name="size" checked><span>Small</span></label>
+        <label><input type="radio" name="size"><span>Regular</span></label>
+        <label><input type="radio" name="size"><span>Family</span></label>
+      </div>
+    </div>
+    <label class="row"><input class="check" id="bread" type="checkbox">Add a slice of sourdough (+$2)</label>
+  </div>
+  <footer>
+    <div class="row qty">
+      <button class="round" id="minus" aria-label="Decrease quantity"><i data-lucide="minus"></i></button>
+      <output id="count">1</output>
+      <button class="round" id="plus" aria-label="Increase quantity"><i data-lucide="plus"></i></button>
+    </div>
+    <button class="btn" id="total">Add for $11.50</button>
+  </footer>
+</section>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+lucide.createIcons();
+let n=1;
+const $=id=>document.getElementById(id),
+update=()=>{$('count').value=n;$('total').textContent=`Add for $${(n*(11.5+($('bread').checked?2:0))).toFixed(2)}`};
+$('minus').onclick=()=>{n=Math.max(1,n-1);update()};
+$('plus').onclick=()=>{n++;update()};
+$('bread').onchange=update;
+</script>
+</body>
+</html>

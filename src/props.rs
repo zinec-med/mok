@@ -69,7 +69,7 @@ impl<'a> Cx<'a, '_> {
     }
     fn tracks(&self, p: &'a str, v: &'a str) -> Option<&'a Rule<'a>> {
         let t = if digits(v) { self.s(&["repeat(", v, ",minmax(0,1fr))"]) } else if let Some(n) = v.strip_prefix("auto").filter(|n| digits(n)) { self.s(&["repeat(auto-fill,minmax(", n, "px,1fr))"]) }
-            else { let mut o = String::new(); for x in v.split(',') { if !o.is_empty() { o.push(' '); } let l = self.len(x)?; if l.ends_with("fr") { o.push_str("minmax(0,"); o.push_str(l); o.push(')'); } else { o.push_str(l); } } self.a.alloc_str(&o) };
+            else { let mut o = String::new(); for x in v.split(',') { if !o.is_empty() { o.push(' '); } let l = if v.contains("fr") && digits(x) && x.len() < 3 { self.s(&[x, "fr"]) } else { self.len(x)? }; if l.ends_with("fr") { o.push_str("minmax(0,"); o.push_str(l); o.push(')'); } else { o.push_str(l); } } self.a.alloc_str(&o) };
         Some(self.rule(&[("display", "grid"), (p, t)]))
     }
     fn value(&self, k: &str, v: &'a str) -> Option<&'a Rule<'a>> {
@@ -130,6 +130,7 @@ impl<'a> Cx<'a, '_> {
             (k, _) => self.rule(&[(k, c)]) }))
     }
     fn variant(&self, w: &'a str) -> Option<Prop<'a>> {
+        if let Some(r) = w.strip_prefix('<') { let Prop::Rule(r) = self.parse(r, false) else { return Some(Prop::None) }; return Some(Prop::Rule(self.build(r.decls, r.sel, Some((true, 800)), r.dark))); }
         let (k, rest) = w.split_once(':')?; if rest.is_empty() { return None; }
         let at = k.strip_prefix('@').map(|n| (n.strip_prefix('>'), n));
         if let Some((min, n)) = at { if !digits(min.unwrap_or(n)) { return None; } }
@@ -144,6 +145,10 @@ impl<'a> Cx<'a, '_> {
     }
     pub fn parse(&self, w: &'a str, svg: bool) -> Prop<'a> {
         if let Some(p) = self.variant(w) { return p; }
+        // Tailwind habits with one clear meaning
+        if let Some(v) = ["items-", "justify-", "font-", "text-"].iter().find_map(|p| w.strip_prefix(p)) { let v = match v { "start" if w.starts_with('j') => "", "center" => if w.starts_with('i') { "mid" } else if w.starts_with('j') { "jc" } else { "tc" }, "end" if w.starts_with('j') => "right", "right" => "tr", _ => v };
+            if matches!(v, "mid" | "jc" | "tc" | "tr" | "right" | "start" | "end" | "stretch" | "baseline" | "between" | "bold" | "semibold" | "medium") { return self.parse(v, false); }
+            if w.starts_with("text-") { if number(v).is_some_and(|x| x > 0.0) { return self.value("t", v).map_or(Prop::None, Prop::Rule); } if let Some(c) = self.color(v) { return Prop::Rule(self.rule(&[("color", c)])); } } }
         if let Some(i) = w.find('=').filter(|i| *i > 0 && w.as_bytes()[..*i].iter().all(|b| word_byte(*b) || matches!(b, b':' | b'-'))) {
             let (k, v) = (&w[..i], &w[i + 1..]); let q = v.len() > 1 && v.starts_with('"') && v.ends_with('"'); let v = if q { &v[1..v.len() - 1] } else { v };
             if svg || is_attr(k) { return Prop::Attr(k, v); }
@@ -152,6 +157,7 @@ impl<'a> Cx<'a, '_> {
             return Prop::Rule(self.rule(&[(k, v)]));
         }
         if let Some(d) = keyword(w) { return Prop::Rule(self.rule(d)); }
+        if self.tokens.contains(&w) && !TOKENS.contains(&w) { return Prop::Rule(self.rule(&[("color", self.s(&["var(--", w, ")"]))])); }
         if let Some(p) = self.border(w).or_else(|| self.paints(w)) { return p; }
         let i = w.find(|c: char| !c.is_ascii_lowercase()).unwrap_or(0); let (k, v) = w.split_at(i); let b = v.as_bytes(); if k.is_empty() { return Prop::None; }
         let v = match b { [b'-', c, ..] if c.is_ascii_alphabetic() => &v[1..], [b'-', c, ..] if c.is_ascii_digit() || *c == b'.' => { if !matches!(k, "m" | "mx" | "my" | "mt" | "mr" | "mb" | "ml" | "x" | "y" | "top" | "left" | "right" | "bottom" | "inset" | "ls" | "z" | "order" | "rot" | "tx" | "ty") { return Prop::None; } v } [c, ..] if c.is_ascii_digit() || *c == b'.' => v, _ => return Prop::None };
@@ -170,12 +176,16 @@ fn is_attr(k: &str) -> bool {
 fn keyword(w: &str) -> Option<&'static [Decl<'static>]> {
     Some(match w {
         "row" => &[("display", "flex"), ("flex-direction", "row"), ("align-items", "center")], "col" => &[("display", "flex"), ("flex-direction", "column"), ("align-items", "stretch")],
-        "grid" => &[("display", "grid")], "wrap" => &[("flex-wrap", "wrap")], "block" | "show" => &[("display", "block")], "inline" => &[("display", "inline-flex")], "hide" | "hidden" => &[("display", "none")],
-        "mid" => &[("align-items", "center")], "top" | "start" => &[("align-items", "flex-start")], "end" => &[("align-items", "flex-end")], "stretch" => &[("align-items", "stretch")], "base" | "baseline" => &[("align-items", "baseline")],
+        "grid" => &[("display", "grid")], "split" => &[("display", "flex"), ("align-items", "center"), ("justify-content", "space-between")],
+        "note" => &[("font-size", "13px"), ("color", "var(--mut)")], "small" => &[("font-size", "12px"), ("color", "var(--mut)")], "large" => &[("font-size", "16px")], "big" => &[("font-size", "28px"), ("line-height", "1.15"), ("font-weight", "700"), ("letter-spacing", "-.02em"), ("font-variant-numeric", "tabular-nums")],
+        "round" => &[("border-radius", "999px")], "full" => &[("width", "100%")], "card" => &[("background-color", "var(--card)")], "soft" => &[("background-color", "var(--soft)")],
+        "mut" => &[("color", "var(--mut)")], "pri" => &[("color", "var(--pri)")], "ok" => &[("color", "var(--ok)")], "warn" => &[("color", "var(--warn)")], "err" => &[("color", "var(--err)")], "info" => &[("color", "var(--info)")], "ink" => &[("color", "var(--ink)")], "white" => &[("color", "#fff")],
+        "wrap" => &[("flex-wrap", "wrap")], "block" | "show" => &[("display", "block")], "inline" => &[("display", "inline-flex")], "hide" | "hidden" => &[("display", "none")],
+        "mid" | "middle" => &[("align-items", "center")], "top" | "start" => &[("align-items", "flex-start")], "end" => &[("align-items", "flex-end")], "stretch" => &[("align-items", "stretch")], "base" | "baseline" => &[("align-items", "baseline")],
         "between" => &[("justify-content", "space-between")], "around" => &[("justify-content", "space-around")], "evenly" => &[("justify-content", "space-evenly")], "jc" => &[("justify-content", "center")], "right" => &[("justify-content", "flex-end")],
         "center" => &[("align-items", "center"), ("justify-content", "center")], "fill" => &[("flex", "1 1 0"), ("min-width", "0")], "fixed" => &[("flex-shrink", "0")],
         "abs" | "absolute" => &[("position", "absolute")], "rel" | "relative" => &[("position", "relative")], "sticky" => &[("position", "sticky")], "pinned" => &[("position", "fixed")],
-        "bold" => &[("font-weight", "700")], "semi" | "semibold" => &[("font-weight", "600")], "med" | "medium" => &[("font-weight", "500")], "normal" => &[("font-weight", "400")], "light" => &[("font-weight", "300")], "black" => &[("font-weight", "900")],
+        "bold" | "b" => &[("font-weight", "700")], "semi" | "semibold" => &[("font-weight", "600")], "med" | "medium" => &[("font-weight", "500")], "normal" => &[("font-weight", "400")], "light" => &[("font-weight", "300")], "black" => &[("font-weight", "900")],
         "tl" => &[("text-align", "left")], "tc" => &[("text-align", "center")], "tr" => &[("text-align", "right")], "up" | "uppercase" => &[("text-transform", "uppercase")], "cap" => &[("text-transform", "capitalize")],
         "italic" => &[("font-style", "italic")], "under" | "underline" => &[("text-decoration", "underline")], "strike" => &[("text-decoration", "line-through")], "mono" => &[("font-family", "var(--mono)")], "serif" => &[("font-family", "var(--serif)")], "num" => &[("font-variant-numeric", "tabular-nums")],
         "nowrap" => &[("white-space", "nowrap")], "trunc" | "truncate" => &[("overflow", "hidden"), ("text-overflow", "ellipsis"), ("white-space", "nowrap"), ("min-width", "0")],

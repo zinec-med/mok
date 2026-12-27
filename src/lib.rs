@@ -145,7 +145,10 @@ impl<'w> Worker<'w> {
     /// Resolve the words after a tag.
     fn read(&mut self, words: &[&'w str], mods: &'static [&'static str], line: u32, svg: bool, recover: bool) -> Read<'w> {
         let a = self.a; let mut o = Read { cls: BVec::new_in(a), attrs: BVec::new_in(a), list: BVec::with_capacity_in(words.len() + 1, a), rest: BVec::new_in(a), num: None, on: false, disabled: false, go: "" };
+        // `bd2 bd-pri` is one border, `bd2-pri`
+        let (thick, tint) = (|w: &&&str| w.len() > 2 && w.strip_prefix("bd").is_some_and(digits), |w: &&&str| w.starts_with("bd-") && **w != "bd-none" || w.starts_with("bd#")); let pair = words.iter().find(thick).zip(words.iter().find(tint));
         for &w in words {
+            let mut w = w; if let Some((t, c)) = pair { if w == *t { continue; } if w == *c { w = a.alloc_str(&format!("{t}{}", &c[2..])); } }
             if !o.rest.is_empty() { o.rest.push(w); continue; }
             if let Some(m) = mods.iter().find(|m| **m == w) { o.cls.push(Cls::Is(m)); continue; }
             match w { "on" => { o.on = true; continue; } "disabled" => { o.disabled = true; continue; } "required" | "readonly" => continue, _ => {} }
@@ -158,6 +161,7 @@ impl<'w> Worker<'w> {
             match self.word(w, svg) {
                 Prop::Rule(r) => { self.note(r); o.list.push(r); }
                 Prop::Attr(k, v) => { let v = match plain(v) { Cow::Borrowed(v) => v, Cow::Owned(v) => a.alloc_str(&v) }; match o.attrs.iter_mut().find(|x| x.0 == k) { Some(x) => x.1 = v, None => o.attrs.push((k, v)) } }
+                Prop::None if self.sh.styles.iter().any(|s| s.0.strip_prefix('.') == Some(w)) => o.cls.push(Cls::User(w)),
                 Prop::None if recover => o.rest.push(w),
                 Prop::None => self.err(line, format!("unknown word \"{w}\"")),
             }
@@ -195,6 +199,7 @@ impl<'w> Worker<'w> {
         if s.is_empty() { return; }
         let h = head(s, self.a); let w = h.first();
         if h.text.is_none() { if let Some(svg) = icon(w) { if !self.sh.defs.contains_key(w) { return self.icon_svg(svg, &h.seg(0)[1..], line, cx.svg, false); } } }
+        if h.text.is_none() && !w.starts_with(|c: char| c.is_ascii_alphabetic() || matches!(c, '.' | '-' | '@' | '<')) && !cx.svg { return self.inline(s, line, Ctx { depth: cx.depth + 1, ..cx }); } // just text in braces
         self.expand(Node { raw: s, line, kids: &[], vary: false }, Some(h), cx.depth + 1, &mut |me, n, h| me.node(n, h, Ctx { inline: true, depth: cx.depth + 1, ..cx }));
     }
     fn icon(&mut self, name: &'w str, words: &[&'w str], line: u32, svg: bool, solo: bool) {
@@ -267,6 +272,11 @@ impl<'w> Worker<'w> {
         }
         let name = first.split('.').next().unwrap_or(""); let sh = self.sh;
         let Some(def) = sh.defs.get(name) else { return f(self, n, Some(h)) };
+        if h.text.is_none() && h.words.len() > 1 && def.kids.iter().any(|k| k.vary) { // `stat Revenue | $48k`: arguments without the colon
+            let w = h.words[1]; let prop = w.starts_with('.') || w.starts_with("->") || !matches!(self.word(w, false), Prop::None);
+            if !prop || h.words.contains(&"|") { if let Some(t) = syntax::rest(n.raw, w) { h.text = Some(t); h.words.truncate(1); } }
+        }
+        if let Some(t) = h.text { let (l, go) = link(t); if !go.is_empty() && !l.is_empty() && !l.ends_with('|') { h.text = Some(l); h.words.push(&t[t.len() - go.len() - 2..]); } } // `Ramen | $14 ->Dish` links the whole component
         let args = h.text.filter(|t| !t.is_empty()).map(|t| parts(t, a)); let args = args.as_deref().unwrap_or(&[]);
         let mut body = BVec::with_capacity_in(def.kids.len(), a); for (i, k) in def.kids.iter().enumerate() { self.subst(k, args, n.kids, if i == 0 { n.line } else { 0 }, &mut body); }
         let cls = &first[name.len()..]; let extra = h.words.len() > 1 || !cls.is_empty(); let mut root = None;
@@ -353,8 +363,12 @@ impl<'w> Worker<'w> {
                 start!(ht); self.out.push_str("<table>"); let mut right = BVec::new_in(self.a);
                 if let Some(t) = text { self.out.push_str("<thead><tr>"); for c in parts(t, self.a) { let r = c.starts_with('>'); right.push(r); self.out.push_str(if r { "<th class=\"ra\">" } else { "<th>" }); self.inline(if r { trim(&c[1..]) } else { c }, line, sub); self.out.push_str("</th>"); } self.out.push_str("</tr></thead>"); }
                 self.out.push_str("<tbody>");
-                for k in kids { let (t, go) = link(k.raw); self.out.push_str("<tr"); self.line(k.line); if !go.is_empty() { self.out.push_str(" class=\"go\""); self.go(go); } self.out.push('>');
-                    for (i, c) in parts(t, self.a).iter().enumerate() { self.out.push_str(if right.get(i) == Some(&true) { "<td class=\"ra\">" } else { "<td>" }); self.inline(c, k.line, sub); self.out.push_str("</td>"); } self.out.push_str("</tr>"); }
+                for k in kids {
+                    let name = &k.raw[..k.raw.find(|c: char| !c.is_alphanumeric() && c != '-' && c != '_').unwrap_or(k.raw.len())];
+                    if k.raw[name.len()..].starts_with(['*', ':']) && self.sh.defs.contains_key(name) { // a component as rows: its body is a `tr`, or cells split by |
+                        self.expand(*k, None, cx.depth + 1, &mut |me, n, h| if n.raw == "tr" || n.raw.starts_with("tr ") { me.node(n, h, sub) } else { me.table_row(n.raw, n.line, &right, sub) });
+                    } else { self.table_row(k.raw, k.line, &right, sub); }
+                }
                 self.out.push_str("</tbody></table>");
             }
             Kind::Input | Kind::Select | Kind::Area => return self.field(t.kind, cls0, o, text.unwrap_or(""), line, sub),
@@ -404,6 +418,7 @@ impl<'w> Worker<'w> {
             Kind::Spacer => start!(ht),
             _ => {
                 if o.on { o.cls.push(Cls::Is("on")); }
+                if tag == "row" && kids.iter().any(|k| k.raw.strip_prefix("aside").is_some_and(|r| !r.starts_with(|c: char| c.is_ascii_alphanumeric()))) { o.cls.push(Cls::Is("shell")); } // sidebar + main
                 start!(ht);
                 match text.filter(|t| t.contains('|') && t_split(t, tag, &self.tags)).map(|t| parts(t, self.a)).filter(|p| p.len() > 1) { // row g20: {flame} 320 kcal | {clock} 25 min
                     Some(ps) => { for p in ps { let (on, go, t) = Self::item(p); self.out.push_str(match (on, go.is_empty()) { (true, true) => "<span class=\"on \">", (true, _) => "<span class=\"on go\"", (_, false) => "<span class=\"go\"", _ => "<span>" }); if !go.is_empty() { self.go(go); self.out.push('>'); } self.inline(t, line, sub); self.out.push_str("</span>"); } self.children(kids, sub); }
@@ -412,6 +427,15 @@ impl<'w> Worker<'w> {
             }
         }
         self.close(ht)
+    }
+    fn table_row(&mut self, raw: &'w str, line: u32, right: &[bool], sub: Ctx) {
+        let (t, go) = link(raw); self.out.push_str("<tr"); self.line(line); if !go.is_empty() { self.out.push_str(" class=\"go\""); self.go(go); } self.out.push('>');
+        for (i, c) in parts(t, self.a).iter().enumerate() { self.out.push_str(if right.get(i) == Some(&true) { "<td class=\"ra\">" } else { "<td>" }); if self.is_line(c) { self.embed(c, line, sub); } else { self.inline(c, line, sub); } self.out.push_str("</td>"); } self.out.push_str("</tr>");
+    }
+    /// A table cell written as a line: `b: #4821`, `badge ok: Paid`
+    fn is_line(&mut self, c: &'w str) -> bool {
+        if !c.starts_with(|c: char| c.is_ascii_lowercase()) || !c.contains(": ") { return false; }
+        let h = head(c, self.a); let w = h.first(); let t = w.split('.').next().unwrap_or(""); h.text.is_some() && (self.sh.defs.contains_key(t) || self.tag(t).is(KNOWN) || !matches!(self.word(w, false), Prop::None)) && h.words[1..].iter().all(|w| !w.starts_with(|c: char| c.is_ascii_uppercase()))
     }
     fn field(&mut self, kind: Kind, cls0: &'static str, mut o: Read<'w>, text: &'w str, line: u32, sub: Ctx) {
         let p = parts(text, self.a); let label = if p.len() > 1 { p[0] } else { "" }; let mut ph = if p.len() > 1 { p[1] } else { p[0] };
@@ -471,9 +495,11 @@ impl Theme {
                 let f: String = f.chars().filter_map(|c| if c == '_' { Some(' ') } else { (c.is_ascii_alphanumeric() || c == ' ').then_some(c) }).collect();
                 if k == "font" { self.font = true; } push(&mut self.both, k, &format!("\"{f}\",ui-sans-serif,system-ui,sans-serif")); if !self.fonts.contains(&f) { self.fonts.push(f); } continue;
             }
+            // `theme teal` or `theme #0f766e` is the primary color
             let i = x.bytes().position(|b| !word_byte(b)).unwrap_or(x.len()); let (k, v) = x.split_at(i); let v = v.strip_prefix('-').unwrap_or(v);
+            let main = if x.starts_with('#') { Some(x) } else { palette::PALETTE.iter().find(|p| p.0 == x).map(|p| p.1[if is_dark { 5 } else { 6 }]) }; let (k, v) = main.map_or((k, v), |h| ("pri", h));
             let hex = match v { "white" => Some("#ffffff"), "black" => Some("#000000"), _ => props::hex_of(v) };
-            match hex.filter(|_| k.starts_with(|c: char| c.is_ascii_alphabetic()) && i < x.len()) {
+            match hex.filter(|_| k.starts_with(|c: char| c.is_ascii_alphabetic()) && (i < x.len() || main.is_some())) {
                 None => bad(w),
                 Some(hex) => {
                     if !tokens.contains(&k) { tokens.push(k); }
@@ -499,7 +525,7 @@ fn compile_in(src: &str, opts: &Options, a: &Bump) -> Output {
     let mut errors: Vec<Problem> = vec![]; let mut theme_css = String::new(); let mut theme = Theme::default(); let mut body: Vec<Node> = vec![];
     let mut sh = Shared { opts, tokens: props::TOKENS.to_vec(), defs: Map::default(), styles: vec![], limit: 100_000 + src.len() * 4 };
     // definitions first, so order never matters
-    for n in nodes {
+    for n in &nodes {
         if let Some((k, v)) = syntax::style_line(n.raw) { match sh.styles.iter_mut().find(|s| s.0 == k) { Some(s) => *s = (k, v, n.line), None => sh.styles.push((k, v, n.line)) } }
         else if n.raw.strip_prefix("def").is_some_and(|r| r.starts_with(char::is_whitespace)) {
             let nm = n.raw.split_whitespace().nth(1).unwrap_or(""); let nm = &nm[..nm.find([':', '(']).unwrap_or(nm.len())];
@@ -513,7 +539,7 @@ fn compile_in(src: &str, opts: &Options, a: &Bump) -> Output {
         if at.is_none() && !frames.is_empty() { frames.last_mut().unwrap().kids.push(n); continue; }
         let h = at.map(|r| head(trim(r), a)); let (words, text) = h.as_ref().map_or((&[][..], None), |h| (h.seg(0), h.text));
         let mut f = FrameSrc { name: String::new(), sizes: vec![], dark: theme.on, rest: vec![], line: n.line, kids: vec![] };
-        for w in words { let sz: Option<Vec<_>> = w.split(',').map(size).collect(); match sz { Some(s) => f.sizes.extend(s), None if *w == "dark" => f.dark = true, None if *w == "light" => f.dark = false, None => f.rest.push(w) } }
+        for w in words { let w = if *w == "both" { &"1280,390" } else { w }; let sz: Option<Vec<_>> = w.split(',').map(size).collect(); match sz { Some(s) => f.sizes.extend(s), None if *w == "dark" => f.dark = true, None if *w == "light" => f.dark = false, None => f.rest.push(w) } }
         if f.sizes.is_empty() { f.sizes.push((1440.0, 900.0)); }
         f.name = match text { Some(t) if !t.is_empty() => plain(t).into_owned(), _ if at.is_none() => opts.name.clone(), _ => format!("Frame {}", frames.len() + 1) };
         if at.is_some() { f.kids.extend_from_slice(n.kids); } else { f.kids.push(n); }

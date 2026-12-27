@@ -1,0 +1,6 @@
+Desktop settings page (1280 wide) for "Northlane", a team workspace. Blue theme.
+Sidebar: logo; menu with icons General, Members (active), Billing (badge 1), Security, Integrations.
+Main: title "Members", subtitle "8 of 10 seats used", progress bar 80%, primary button Invite people.
+Tabs Active (active), Pending, Deactivated. Search field "Search by name or email" and select Role: All roles.
+Table Name (with avatar and email), Role, Last active, Status badge: Maya Torres maya@northlane.io Owner Now Active; Leo Park leo@northlane.io Admin 2 hours ago Active; Ana Ruiz ana@northlane.io Editor Yesterday Active; Sam Obi sam@northlane.io Viewer 3 weeks ago Inactive.
+Below, a card "Defaults for new members": field Default role (select, Editor), field Allowed email domain (northlane.io), switch "Require two-factor login" on, switch "Let members invite others" off, buttons Cancel and Save changes aligned right.

@@ -1,0 +1,38 @@
+theme blue
+@ desktop: Members
+row stretch g0
+ aside
+  row: {compass 22 pri} **Northlane**
+  menu: {settings} General | *{users} Members | {credit-card} Billing {badge: 1} | {shield} Security | {plug} Integrations
+ main
+  split
+   col
+    # Members
+    mut: 8 of 10 seats used
+   btn: {user-plus} Invite people
+  progress 80
+  tabs: *Active | Pending | Deactivated
+  row
+   input fill: {search} Search by name or email
+   select w200: Role: All roles
+  def member
+   row
+    av 32: $1
+    col g0
+     med: $1
+     note: $2
+  table: Name | Role | Last active | Status
+   {member: Maya Torres | maya@northlane.io} | Owner | Now | {badge ok: Active}
+   {member: Leo Park | leo@northlane.io} | Admin | 2 hours ago | {badge ok: Active}
+   {member: Ana Ruiz | ana@northlane.io} | Editor | Yesterday | {badge ok: Active}
+   {member: Sam Obi | sam@northlane.io} | Viewer | 3 weeks ago | {badge: Inactive}
+  card
+   ### Defaults for new members
+   grid cols2
+    select: Default role | Editor
+    input: Allowed email domain | northlane.io
+   switch on: Require two-factor login
+   switch: Let members invite others
+   row right
+    btn sec: Cancel
+    btn: Save changes

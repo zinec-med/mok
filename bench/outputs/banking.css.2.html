@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banking App</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#0d0f0c;--card:#181b16;--line:#272b23;--text:#f3f5ee;--mute:#8d9484;--lime:#c6f24e;--ink:#121500}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050604;color:var(--text);font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;padding:32px 16px}
+a{color:var(--lime);text-decoration:none;font-weight:600;font-size:13px}
+svg{width:20px;height:20px;flex:none}
+.phone{width:390px;height:844px;background:var(--bg);border:1px solid var(--line);border-radius:44px;display:flex;flex-direction:column;overflow:hidden}
+.status,.row,header,.head{display:flex;align-items:center}
+.status{justify-content:space-between;padding:14px 28px 8px;font-weight:600}
+.status div{display:flex;gap:6px}
+.status svg{width:16px;height:16px}
+main{flex:1;overflow-y:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px;scrollbar-width:none}
+main>*{flex:none}
+header{gap:12px}
+.grow{flex:1;min-width:0}
+small,.mute{color:var(--mute);font-size:12px;display:block}
+h1{font-size:18px}
+h2{font-size:15px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--ink);flex:none;background:linear-gradient(135deg,#f6c99f,#d9775b)}
+.b{background:linear-gradient(135deg,#a9d8ff,#5d7fe0)}
+.c{background:linear-gradient(135deg,#e5c2ff,#9a63d8)}
+.d{background:linear-gradient(135deg,#b7f5d4,#3fae8c)}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:inherit;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.balance{background:var(--lime);color:var(--ink);border:0}
+.balance small{color:#3d4a0c}
+.balance strong{display:block;font-size:36px;letter-spacing:-1px;margin:2px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--lime);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}
+.pill svg{width:14px;height:14px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px}
+.actions div{display:grid;justify-items:center;gap:6px}
+.actions .ico{width:54px;height:54px}
+.actions div:first-child .ico{background:var(--lime);color:var(--ink);border:0}
+.chart{width:100%;height:auto;margin-top:8px;display:block}
+.chart text{fill:var(--mute);font-size:10px;text-anchor:middle}
+.chart .v{fill:var(--text)}
+.head{justify-content:space-between}
+.list{display:grid;gap:14px}
+.row{gap:12px}
+.row b{font-weight:600}
+.in{color:var(--lime)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:12px 8px 24px;text-align:center;font-size:11px;color:var(--mute)}
+nav div{display:grid;justify-items:center;gap:4px}
+nav .on{color:var(--lime)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px}
+.people div{display:grid;justify-items:center;gap:6px}
+.people .av{width:56px;height:56px}
+.people .on .av{outline:2px solid var(--lime);outline-offset:3px}
+.amount{text-align:center;padding:18px 0}
+.amount strong{display:block;font-size:56px;letter-spacing:-2px}
+.note{display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:16px;color:var(--mute)}
+.note input{background:none;border:0;outline:0;color:var(--text);font:inherit;flex:1}
+.info{display:grid;gap:12px}
+.info div{display:flex;justify-content:space-between}
+.info span{color:var(--mute)}
+.send{margin:auto 20px 34px;height:56px;border:0;border-radius:30px;background:var(--lime);color:var(--ink);font:700 16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<section class="phone">
+<div class="status"><span>9:41</span><div><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></div></div>
+<main>
+<header><div class="av">E</div><div class="grow"><small>Good morning,</small><h1>Elena</h1></div><span class="ico"><i data-lucide="bell"></i></span></header>
+<div class="card balance"><small>Total balance</small><strong>$12,480.50</strong><span class="pill"><i data-lucide="trending-up"></i>+2.4% this month</span></div>
+<div class="actions">
+<div><span class="ico"><i data-lucide="send"></i></span>Send</div>
+<div><span class="ico"><i data-lucide="hand-coins"></i></span>Request</div>
+<div><span class="ico"><i data-lucide="plus"></i></span>Top up</div>
+<div><span class="ico"><i data-lucide="ellipsis"></i></span>More</div>
+</div>
+<div class="card">
+<h2>Spending</h2>
+<svg class="chart" viewBox="0 0 312 124">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c6f24e" stop-opacity=".45"/><stop offset="1" stop-color="#c6f24e" stop-opacity="0"/></linearGradient></defs>
+<path d="M16 66L72 48L128 75L184 24L240 42L296 58V104H16Z" fill="url(#g)"/>
+<path d="M16 66L72 48L128 75L184 24L240 42L296 58" fill="none" stroke="#c6f24e" stroke-width="2.5" stroke-linejoin="round"/>
+<g class="v"><text class="v" x="16" y="56">820</text><text class="v" x="72" y="38">940</text><text class="v" x="128" y="65">760</text><text class="v" x="184" y="14">1100</text><text class="v" x="240" y="32">980</text><text class="v" x="296" y="48">870</text></g>
+<g><text x="16" y="120">Jan</text><text x="72" y="120">Feb</text><text x="128" y="120">Mar</text><text x="184" y="120">Apr</text><text x="240" y="120">May</text><text x="296" y="120">Jun</text></g>
+</svg>
+</div>
+<div class="head"><h2>Recent</h2><a href="#">See all</a></div>
+<div class="list">
+<div class="row"><span class="ico"><i data-lucide="shopping-basket"></i></span><div class="grow"><b>Greenmarket</b><small>Groceries</small></div><b>-$48.20</b></div>
+<div class="row"><span class="ico"><i data-lucide="briefcase"></i></span><div class="grow"><b>Salary</b><small>Income</small></div><b class="in">+$3,200.00</b></div>
+<div class="row"><span class="ico"><i data-lucide="train-front"></i></span><div class="grow"><b>Metro pass</b><small>Transport</small></div><b>-$64.00</b></div>
+<div class="row"><span class="ico"><i data-lucide="zap"></i></span><div class="grow"><b>Lumen Energy</b><small>Bills</small></div><b>-$82.15</b></div>
+</div>
+</main>
+<nav>
+<div class="on"><i data-lucide="house"></i>Home</div>
+<div><i data-lucide="credit-card"></i>Cards</div>
+<div><i data-lucide="chart-column"></i>Stats</div>
+<div><i data-lucide="user"></i>Profile</div>
+</nav>
+</section>
+<section class="phone">
+<div class="status"><span>9:41</span><div><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></div></div>
+<main>
+<header><span class="ico"><i data-lucide="chevron-left"></i></span><h1>Send money</h1></header>
+<div class="people">
+<div class="on"><span class="av">AL</span>Ann Lee</div>
+<div><span class="av b">BK</span>Bo Kim</div>
+<div><span class="av c">CD</span>Cy Diaz</div>
+<div><span class="av d">DM</span>Di Moss</div>
+</div>
+<div class="card row"><span class="av">AL</span><div class="grow"><b>Ann Lee</b><small>Checking ··4821</small></div><a href="#">Change</a></div>
+<div class="amount"><strong>$250.00</strong><span class="mute">Available $12,480.50</span></div>
+<label class="card note"><i data-lucide="pencil"></i><input placeholder="Add a note"></label>
+<div class="card info">
+<div><span>Fee</span><b class="in">Free</b></div>
+<div><span>Arrives</span><b>Today</b></div>
+</div>
+</main>
+<button class="send">Send $250.00</button>
+</section>
+<script>lucide.createIcons()</script>
+</body>
+</html>

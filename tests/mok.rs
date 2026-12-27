@@ -34,6 +34,18 @@ fn first(s: &str) -> (u32, String) { let e = go(s).errors.remove(0); (e.line, e.
     assert_eq!(html("badge*: a | b | c").matches("badge").count(), 3); assert_eq!(html("card*4: x").matches("card").count(), 4);
     clean("s.big: x\n.big = t40\ndef s\n b: $1");
 }
+#[test] fn short_words() {
+    has("note: x", &["font-size:13px;color:var(--mut)"]); has("b mut: x", &["color:var(--mut)"]); has("theme teal\nbox <hide: x", &["--pri:#0d9488", "@container (max-width:800px){.e1{display:none}}"]); has("theme pri#111 brand#ff0\nbrand: x", &["color:var(--brand)"]);
+    has("box bd2 bd-pri: x", &["{border:2px solid var(--pri)}"]); has("box bd-pri bd2: x", &["{border:2px solid var(--pri)}"]); has("row\n aside\n  b: x\n main", &["class=\"row shell\""]);
+    assert_eq!(go("@ both: L\nb: x").frames.iter().map(|f| f.w).collect::<Vec<_>>(), [1280., 390.]);
+}
+#[test] fn what_models_write_naturally_works() {
+    has("row\n def s\n  b: $1\n s: hi", &["<b>hi</b>"]); assert!(clean("code\n def f\n  x").frames[0].html.contains("def f"), "code stays as it is");
+    has("def s\n card $3\n  b: $1\n  p: $2\ns A b | $4 | soft", &["<b>A b</b><p>$4</p>", "var(--soft)"]); has("def d\n b: $1\nd*\n Ramen ->Dish", &["class=\"go\" data-go=\"dish\">Ramen"]);
+    has(".plan = p9\ncard plan: x", &["u-plan"]); has("p: a {(212)}", &["a (212)"]); has("box text-36 items-center: x", &["font-size:36px"]); has("grid cols2,1fr: x", &["minmax(0,2fr) minmax(0,1fr)"]);
+    let t = clean("def r\n tr\n  td: $1\n  td: $2\ndef who\n b: $1\ntable: A | B\n r*\n  1 | 2\n who: Ann\n b: #48 | Note: x").frames[0].html.clone();
+    for w in ["<tr><td>1</td><td>2</td></tr>", "<td><b>#48</b></td><td>Note: x</td>"] { assert!(t.contains(w), "{w}\n{t}"); }
+}
 #[test] fn runaway_input_stops() {
     assert!(first("def a\n a\na").1.contains("nests itself")); assert!(go("def a\n box\n  a\n  a\n  a\na").errors.iter().any(|e| e.msg.contains("nests itself")));
     let deep: String = (0..3000).map(|i| " ".repeat(i) + "box\n").collect(); go(&deep); go(&("b: ".to_string() + &"{b: ".repeat(500) + &"}".repeat(500))); go(&"def a\n b: x\n".repeat(50)); go(""); go(">"); go("@"); go("i"); go("{}"); go("\u{feff}b: x\r\n");

@@ -1,0 +1,6 @@
+Desktop dashboard (1440 wide) for "Parcelwise", a shipping tool. Teal theme.
+Sidebar: logo with package icon; menu with icons Overview, Orders (active, count 24), Shipments, Customers, Reports; at the bottom the user Mara Lindqvist, Warehouse lead, with initials avatar.
+Main: title "Orders", subtitle "24 waiting to be packed before 16:00"; search field "Search orders", secondary button Export, primary button New order, with icons.
+Four stat cards with an icon: Revenue today $18,420, +12% on last Friday; Orders 312, +4% on last Friday; Late shipments 7, 3 more than yesterday; Returns 1.8%, Same as last week.
+Bar chart "Orders per day" Mon-Sun 210 248 232 291 312 188 142 with a Week/Month/Year switch, next to a donut "Sales channels": Web shop 54, Marketplace 27, Retail 19.
+Table "Latest orders" with link View all. Columns Order, Customer (with avatar), Status badge, Ships, Total: #4821 Jonas Weber Packing Today $248.00; #4820 Aiko Tanaka Shipped Today $96.50; #4819 Priya Nair Address issue On hold $1,120.00; #4818 Tom Okafor Shipped Yesterday $64.00.

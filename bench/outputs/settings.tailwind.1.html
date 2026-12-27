@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Northlane · Members</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style type="text/tailwindcss">
+@layer components {
+  .field { @apply h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100; }
+  .btn { @apply inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium cursor-pointer; }
+  .primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+  .switch { @apply relative h-6 w-11 shrink-0 appearance-none rounded-full bg-slate-300 cursor-pointer transition-colors checked:bg-blue-600 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform checked:after:translate-x-5; }
+}
+</style>
+</head>
+<body class="min-w-[1280px] bg-slate-50 text-slate-900 antialiased">
+<div class="flex min-h-screen">
+  <aside class="w-60 shrink-0 border-r border-slate-200 bg-white p-4">
+    <div class="mb-8 flex items-center gap-2 px-2 text-lg font-semibold">
+      <span class="grid size-8 place-items-center rounded-lg bg-blue-600 text-white"><i data-lucide="navigation" class="size-4"></i></span>Northlane
+    </div>
+    <nav id="nav" class="space-y-1 text-sm font-medium"></nav>
+  </aside>
+
+  <main class="flex-1 px-10 py-8">
+    <header class="flex items-start justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold">Members</h1>
+        <p class="mt-1 text-sm text-slate-500">8 of 10 seats used</p>
+        <div class="mt-3 h-2 w-64 rounded-full bg-slate-200" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="h-full w-4/5 rounded-full bg-blue-600"></div></div>
+      </div>
+      <button class="btn primary"><i data-lucide="user-plus" class="size-4"></i>Invite people</button>
+    </header>
+
+    <div class="mt-8 flex gap-6 border-b border-slate-200 text-sm font-medium text-slate-500">
+      <button class="-mb-px border-b-2 border-blue-600 pb-3 text-blue-700">Active</button>
+      <button class="pb-3 hover:text-slate-900">Pending</button>
+      <button class="pb-3 hover:text-slate-900">Deactivated</button>
+    </div>
+
+    <div class="my-4 flex justify-between gap-4">
+      <label class="relative w-80">
+        <i data-lucide="search" class="absolute top-3 left-3 size-4 text-slate-400"></i>
+        <input class="field pl-9" placeholder="Search by name or email">
+      </label>
+      <select class="field !w-44"><option>Role: All roles</option><option>Owner</option><option>Admin</option><option>Editor</option><option>Viewer</option></select>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-slate-200 bg-slate-50 text-xs text-slate-500">
+          <tr class="*:px-5 *:py-3 *:font-medium"><th>Name</th><th>Role</th><th>Last active</th><th>Status</th></tr>
+        </thead>
+        <tbody id="rows" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+
+    <section class="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="font-semibold">Defaults for new members</h2>
+      <div class="mt-5 grid grid-cols-2 gap-5 text-sm font-medium">
+        <label class="space-y-1.5">Default role
+          <select class="field font-normal"><option>Admin</option><option selected>Editor</option><option>Viewer</option></select>
+        </label>
+        <label class="space-y-1.5">Allowed email domain
+          <input class="field font-normal" value="northlane.io">
+        </label>
+      </div>
+      <div class="mt-5 divide-y divide-slate-100 border-y border-slate-100 text-sm font-medium">
+        <label class="flex items-center justify-between py-4">Require two-factor login<input type="checkbox" role="switch" class="switch" checked></label>
+        <label class="flex items-center justify-between py-4">Let members invite others<input type="checkbox" role="switch" class="switch"></label>
+      </div>
+      <div class="mt-5 flex justify-end gap-3">
+        <button class="btn border border-slate-300 hover:bg-slate-50">Cancel</button>
+        <button class="btn primary">Save changes</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+$('nav').innerHTML = [['settings','General'],['users','Members'],['credit-card','Billing'],['shield','Security'],['plug','Integrations']].map(([icon, label]) => `
+<a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 ${label === 'Members' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100'}"><i data-lucide="${icon}" class="size-4"></i>${label}${label === 'Billing' ? '<span class="ml-auto grid size-5 place-items-center rounded-full bg-blue-600 text-xs text-white">1</span>' : ''}</a>`).join('');
+$('rows').innerHTML = [
+  ['Maya Torres','maya','Owner','Now','from-sky-400 to-blue-600'],
+  ['Leo Park','leo','Admin','2 hours ago','from-emerald-300 to-teal-600'],
+  ['Ana Ruiz','ana','Editor','Yesterday','from-amber-300 to-rose-500'],
+  ['Sam Obi','sam','Viewer','3 weeks ago','from-violet-300 to-indigo-600']
+].map(([name, user, role, seen, gradient]) => `
+<tr class="hover:bg-slate-50 *:px-5 *:py-3">
+<td><div class="flex items-center gap-3"><span class="size-9 rounded-full bg-linear-to-br ${gradient}"></span><div><div class="font-medium">${name}</div><div class="text-slate-500">${user}@northlane.io</div></div></div></td>
+<td>${role}</td><td class="text-slate-500">${seen}</td>
+<td><span class="rounded-full px-2.5 py-1 text-xs font-medium ${user === 'sam' ? 'bg-slate-100 text-slate-600' : 'bg-green-50 text-green-700'}">${user === 'sam' ? 'Inactive' : 'Active'}</span></td>
+</tr>`).join('');
+lucide.createIcons();
+</script>
+</body>
+</html>

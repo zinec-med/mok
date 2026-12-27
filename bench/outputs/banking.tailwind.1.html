@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banking App</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style type="text/tailwindcss">
+@theme{--color-lime:#c6f432;--color-bg:#0c0e0b;--color-card:#171a15;--color-line:#272b23;--color-mute:#8d9484}
+@utility screen-frame{@apply relative flex flex-col w-[390px] h-[844px] shrink-0 overflow-hidden rounded-[44px] border border-line bg-bg}
+@utility card{@apply rounded-3xl bg-card}
+@utility round{@apply grid place-items-center shrink-0 rounded-full}
+</style>
+</head>
+<body class="min-h-screen bg-black text-white font-sans antialiased flex flex-wrap items-center justify-center gap-10 p-8 [&_svg]:size-5">
+
+<section class="screen-frame">
+  <div data-status></div>
+  <main class="flex-1 overflow-y-auto px-5 pb-4 space-y-4 [scrollbar-width:none]">
+    <header class="flex items-center gap-3 pt-1">
+      <div class="round size-11 bg-linear-to-br from-amber-200 to-rose-500 font-semibold text-black">E</div>
+      <h1 class="flex-1 text-lg font-semibold">Good morning, Elena</h1>
+      <button aria-label="Notifications" class="round size-11 bg-card"><i data-lucide="bell"></i></button>
+    </header>
+    <div class="rounded-3xl bg-lime text-black p-5">
+      <p class="text-sm font-medium opacity-70">Total balance</p>
+      <p class="text-4xl font-bold tracking-tight mt-1">$12,480.50</p>
+      <p class="inline-flex items-center gap-1 mt-3 rounded-full bg-black/10 px-3 py-1 text-xs font-semibold"><i data-lucide="trending-up" class="!size-3.5"></i>+2.4% this month</p>
+    </div>
+    <nav id="actions" class="grid grid-cols-4 text-center text-xs"></nav>
+    <div class="card p-4">
+      <h2 class="font-semibold mb-2">Spending</h2>
+      <svg viewBox="0 0 320 110" class="!w-full !h-auto text-lime" role="img" aria-label="Spending January to June">
+        <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <path d="M16 48L73.6 33L131.2 55.5L188.8 13.5L246.4 28.5L304 42V90H16Z" fill="url(#fill)"/>
+        <path d="M16 48L73.6 33L131.2 55.5L188.8 13.5L246.4 28.5L304 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="currentColor"><circle cx="16" cy="48" r="3"/><circle cx="73.6" cy="33" r="3"/><circle cx="131.2" cy="55.5" r="3"/><circle cx="188.8" cy="13.5" r="3"/><circle cx="246.4" cy="28.5" r="3"/><circle cx="304" cy="42" r="3"/></g>
+        <g fill="#fff" font-size="9" text-anchor="middle"><text x="16" y="39">820</text><text x="73.6" y="24">940</text><text x="131.2" y="46">760</text><text x="188.8" y="9">1100</text><text x="246.4" y="19">980</text><text x="304" y="33">870</text></g>
+        <g fill="#8d9484" font-size="10" text-anchor="middle"><text x="16" y="106">Jan</text><text x="73.6" y="106">Feb</text><text x="131.2" y="106">Mar</text><text x="188.8" y="106">Apr</text><text x="246.4" y="106">May</text><text x="304" y="106">Jun</text></g>
+      </svg>
+    </div>
+    <div class="flex justify-between items-center"><h2 class="font-semibold">Recent</h2><a href="#" class="text-sm text-lime">See all</a></div>
+    <ul id="tx" class="space-y-3"></ul>
+  </main>
+  <nav id="tabs" class="grid grid-cols-4 border-t border-line bg-card pt-3 pb-6 text-[11px]"></nav>
+</section>
+
+<section id="send" class="screen-frame">
+  <div data-status></div>
+  <main class="flex-1 flex flex-col gap-4 px-5 pb-8">
+    <header class="relative flex items-center justify-center h-11">
+      <button aria-label="Back" class="round absolute left-0 size-11 bg-card"><i data-lucide="chevron-left"></i></button>
+      <h1 class="text-lg font-semibold">Send money</h1>
+    </header>
+    <div id="people" class="grid grid-cols-4 text-center text-xs"></div>
+    <div class="card flex items-center gap-3 p-4">
+      <div class="round size-11 bg-linear-to-br from-pink-300 to-violet-600 text-sm font-semibold">AL</div>
+      <div class="flex-1"><p class="font-medium">Ann Lee</p><p class="text-sm text-mute">Checking ··4821</p></div>
+      <a href="#" class="text-sm font-medium text-lime">Change</a>
+    </div>
+    <div class="flex-1 grid place-content-center text-center">
+      <p class="text-6xl font-bold tracking-tight">$250<span class="text-mute">.00</span></p>
+      <p class="mt-3 text-sm text-mute">Available $12,480.50</p>
+    </div>
+    <label class="card flex items-center gap-3 px-4 py-4 text-mute"><i data-lucide="pencil"></i><input placeholder="Add a note" class="flex-1 bg-transparent text-white outline-none placeholder:text-mute"></label>
+    <dl class="card divide-y divide-line px-4 text-sm">
+      <div class="flex justify-between py-3"><dt class="text-mute">Fee</dt><dd class="font-medium text-lime">Free</dd></div>
+      <div class="flex justify-between py-3"><dt class="text-mute">Arrives</dt><dd class="font-medium">Today</dd></div>
+    </dl>
+    <button class="w-full rounded-full bg-lime py-4 font-semibold text-black">Send $250.00</button>
+  </main>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),icon=(n,c='')=>`<i data-lucide="${n}" class="${c}"></i>`;
+document.querySelectorAll('[data-status]').forEach(e=>e.outerHTML=`<div class="flex justify-between items-center px-7 h-12 shrink-0 text-sm font-semibold">9:41<span class="flex gap-1.5">${['signal','wifi','battery-full'].map(n=>icon(n,'!size-4')).join('')}</span></div>`);
+$('#actions').innerHTML=[['Send','arrow-up-right'],['Request','arrow-down-left'],['Top up','plus'],['More','ellipsis']].map(([l,n],i)=>`<a href="${i?'#':'#send'}" class="flex flex-col items-center gap-2"><span class="round size-14 ${i?'bg-card text-lime':'bg-lime text-black'}">${icon(n)}</span>${l}</a>`).join('');
+$('#tx').innerHTML=[['shopping-basket','Greenmarket','Groceries','-$48.20'],['briefcase','Salary','Income','+$3,200.00'],['train-front','Metro pass','Transport','-$64.00'],['zap','Lumen Energy','Bills','-$82.15']].map(([n,t,c,a])=>`<li class="card flex items-center gap-3 p-3"><span class="round size-11 bg-line text-lime">${icon(n)}</span><div class="flex-1"><p class="font-medium">${t}</p><p class="text-xs text-mute">${c}</p></div><span class="font-semibold ${a[0]=='+'?'text-lime':''}">${a}</span></li>`).join('');
+$('#tabs').innerHTML=[['house','Home'],['credit-card','Cards'],['chart-column','Stats'],['user','Profile']].map(([n,l],i)=>`<a href="#" class="flex flex-col items-center gap-1 ${i?'text-mute':'text-lime font-semibold'}">${icon(n)}${l}</a>`).join('');
+$('#people').innerHTML=[['Ann Lee','from-pink-300 to-violet-600'],['Bo Kim','from-sky-300 to-blue-700'],['Cy Diaz','from-orange-300 to-red-600'],['Di Moss','from-emerald-300 to-teal-700']].map(([n,g],i)=>`<button class="flex flex-col items-center gap-2 ${i?'text-mute':''}"><span class="round size-14 bg-linear-to-br ${g} text-white font-semibold ${i?'':'ring-2 ring-lime ring-offset-2 ring-offset-bg'}">${n.split(' ').map(w=>w[0]).join('')}</span>${n}</button>`).join('');
+lucide.createIcons();
+</script>
+</body>
+</html>

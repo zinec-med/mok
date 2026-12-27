@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Parcelwise · Orders</title>
+<style>
+:root{--t:#0f766e;--t2:#14b8a6;--t3:#99f6e4;--bg:#f4f7f7;--ink:#10231f;--mut:#647773;--line:#e2eae8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;margin:auto;display:flex;min-height:900px;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,system-ui,sans-serif}
+svg.lucide{width:18px;height:18px;flex:none}
+aside{width:240px;background:#0b3b37;color:#b9d8d3;padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.row,.logo,nav a,.user,button,label,header,.head,.cust{display:flex;align-items:center;gap:10px}
+.logo{color:#fff;font-size:19px;font-weight:700;padding:0 8px}
+.logo i,.logo svg{color:var(--t3)}
+nav{display:grid;gap:4px}
+nav a{padding:10px 12px;border-radius:8px}
+nav .on{background:var(--t);color:#fff;font-weight:600}
+nav b{margin-left:auto;background:var(--t3);color:#0b3b37;border-radius:20px;padding:0 8px;font-size:12px}
+.user{margin-top:auto;border-top:1px solid #ffffff22;padding:16px 4px 0}
+.user strong{display:block;color:#fff}
+.user small{font-size:12px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#ccfbf1;color:#115e59;font-size:12px;font-weight:700;flex:none}
+main{flex:1;padding:28px 32px;display:grid;gap:20px;align-content:start}
+header h1{font-size:26px}
+header div{margin-right:auto}
+p,small,.mut{color:var(--mut)}
+label,button,.card{background:#fff;border:1px solid var(--line);border-radius:10px}
+label,button{height:40px;padding:0 14px}
+label{width:260px;color:var(--mut)}
+input{border:0;outline:0;font:inherit;width:100%}
+button{font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.primary{background:var(--t);border-color:var(--t);color:#fff}
+.card{border-radius:14px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.head{justify-content:space-between}
+.head>svg{width:36px;height:36px;padding:9px;border-radius:9px;background:#e6f7f4;color:var(--t)}
+.stats strong{display:block;font-size:28px;margin:6px 0 2px}
+.up{color:#15803d}.down{color:#b91c1c}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+h2{font-size:16px}
+.seg{background:var(--bg);border-radius:8px;padding:3px}
+.seg button{height:28px;border:0;background:none;padding:0 12px;font-size:12px}
+.seg .on{background:#fff;color:var(--t);box-shadow:0 1px 3px #0002}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:24px;height:220px;margin-top:20px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px}
+.bars i{width:100%;height:calc(var(--v)*.52px);background:linear-gradient(var(--t2),var(--t));border-radius:6px 6px 2px 2px}
+.donut{width:160px;height:160px;border-radius:50%;margin:22px auto;background:conic-gradient(var(--t) 0 54%,var(--t2) 0 81%,var(--t3) 0);display:grid;place-items:center}
+.donut::after{content:"";width:104px;height:104px;border-radius:50%;background:#fff}
+ul{list-style:none;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:8px}
+li b{margin-left:auto}
+li i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.head a{color:var(--t);font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mut);font-weight:600}
+tr:last-child td{border:0}
+th:last-child,td:last-child{text-align:right}
+.badge{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pack{background:#fef3c7;color:#92400e}.ship{background:#dcfce7;color:#166534}.issue{background:#fee2e2;color:#991b1b}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo"><i data-lucide="package"></i>Parcelwise</div>
+<nav>
+<a><i data-lucide="layout-dashboard"></i>Overview</a>
+<a class="on"><i data-lucide="shopping-bag"></i>Orders<b>24</b></a>
+<a><i data-lucide="truck"></i>Shipments</a>
+<a><i data-lucide="users"></i>Customers</a>
+<a><i data-lucide="bar-chart-3"></i>Reports</a>
+</nav>
+<div class="user"><span class="av">ML</span><span><strong>Mara Lindqvist</strong><small>Warehouse lead</small></span></div>
+</aside>
+<main>
+<header>
+<div><h1>Orders</h1><p>24 waiting to be packed before 16:00</p></div>
+<label><i data-lucide="search"></i><input placeholder="Search orders"></label>
+<button><i data-lucide="download"></i>Export</button>
+<button class="primary"><i data-lucide="plus"></i>New order</button>
+</header>
+<section class="stats">
+<article class="card"><div class="head"><span class="mut">Revenue today</span><i data-lucide="dollar-sign"></i></div><strong>$18,420</strong><small class="up">+12% on last Friday</small></article>
+<article class="card"><div class="head"><span class="mut">Orders</span><i data-lucide="shopping-cart"></i></div><strong>312</strong><small class="up">+4% on last Friday</small></article>
+<article class="card"><div class="head"><span class="mut">Late shipments</span><i data-lucide="clock-alert"></i></div><strong>7</strong><small class="down">3 more than yesterday</small></article>
+<article class="card"><div class="head"><span class="mut">Returns</span><i data-lucide="undo-2"></i></div><strong>1.8%</strong><small>Same as last week</small></article>
+</section>
+<section class="charts">
+<article class="card">
+<div class="head"><h2>Orders per day</h2><div class="row seg"><button class="on">Week</button><button>Month</button><button>Year</button></div></div>
+<div class="bars">
+<div><b>210</b><i style="--v:210"></i><small>Mon</small></div>
+<div><b>248</b><i style="--v:248"></i><small>Tue</small></div>
+<div><b>232</b><i style="--v:232"></i><small>Wed</small></div>
+<div><b>291</b><i style="--v:291"></i><small>Thu</small></div>
+<div><b>312</b><i style="--v:312"></i><small>Fri</small></div>
+<div><b>188</b><i style="--v:188"></i><small>Sat</small></div>
+<div><b>142</b><i style="--v:142"></i><small>Sun</small></div>
+</div>
+</article>
+<article class="card">
+<h2>Sales channels</h2>
+<div class="donut"></div>
+<ul>
+<li><i style="--c:var(--t)"></i>Web shop<b>54%</b></li>
+<li><i style="--c:var(--t2)"></i>Marketplace<b>27%</b></li>
+<li><i style="--c:var(--t3)"></i>Retail<b>19%</b></li>
+</ul>
+</article>
+</section>
+<section class="card">
+<div class="head"><h2>Latest orders</h2><a href="#">View all</a></div>
+<table>
+<thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Ships</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>#4821</td><td class="cust"><span class="av">JW</span>Jonas Weber</td><td><span class="badge pack">Packing</span></td><td>Today</td><td>$248.00</td></tr>
+<tr><td>#4820</td><td><div class="cust"><span class="av">AT</span>Aiko Tanaka</div></td><td><span class="badge ship">Shipped</span></td><td>Today</td><td>$96.50</td></tr>
+<tr><td>#4819</td><td><div class="cust"><span class="av">PN</span>Priya Nair</div></td><td><span class="badge issue">Address issue</span></td><td>On hold</td><td>$1,120.00</td></tr>
+<tr><td>#4818</td><td><div class="cust"><span class="av">TO</span>Tom Okafor</div></td><td><span class="badge ship">Shipped</span></td><td>Yesterday</td><td>$64.00</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons()</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+theme orange r14
+
+def chip
+ btn sm round $2: $1
+def dish
+ card p0 clip ->Dish
+  img h150: $1
+  col px14 pb14
+   b large: $1
+   note: $2
+   split
+    row g4: {star 14 warn} **$3** {note: $4}
+    btn sm round: {plus}
+
+@ phone: Welcome
+img h440: farm fields at sunrise, landscape
+main
+ # Dinner from the farm next door
+ mut: Order by noon and eat what was picked this morning.
+ spacer
+ btn lg ->Home: Get started
+ btn ghost: I have an account
+
+@ phone: Home
+status
+main
+ split
+  col g2
+   small: Deliver to
+   b: {map-pin 16 pri} 14 Orchard Lane
+  av 40: Nadia Rahman
+ input: {search} Tomatoes, stew, bread
+ row scroll nowrap g8
+  chip: All
+  chip*: Vegetables | sec
+  chip*: Stews | sec
+  chip*: Bakery | sec
+  chip*: Dairy | sec
+ split
+  ## Near you
+  a: See all
+ dish*
+  Roast squash soup | Hillcrest Farm, 25 min | 4.9 | (212)
+  Tomato galette | Three Oaks, 35 min | 4.7 | (98)
+  Buttermilk loaf | Mill Road Bakery, 20 min | 4.8 | (340)
+bar: *{house} Home | {compass} Browse | {shopping-basket} Basket | {user} You
+
+@ phone: Dish
+box
+ img h300: Roast squash soup
+ split abs top16 left16 right16
+  btn sec round ->Home: {arrow-left}
+  btn sec round: {heart}
+main
+ col
+  # Roast squash soup
+  mut: Hillcrest Farm, 25 min
+  badge ok self-start: Vegan
+ row g16: {flame 16 pri} 320 kcal | {clock 16 pri} 25 min | {star 16 warn} 4.9
+ p: Butternut squash roasted with sage and garlic. Serves two.
+ col g8
+  b: Portion
+  seg: *Small | Regular | Family
+ check: Add a slice of sourdough (+$2)
+ spacer
+ row g12
+  row bd r14 p4
+   btn ghost sm: {minus}
+   b: 1
+   btn ghost sm: {plus}
+  btn lg fill: Add for $11.50

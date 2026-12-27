@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Next Door</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style type="text/tailwindcss">
+@layer components {
+.phone{@apply relative flex flex-col w-[390px] h-[844px] shrink-0 overflow-hidden rounded-[2.5rem] bg-orange-50 text-stone-900 shadow-2xl scroll-mt-6}
+.btn{@apply flex items-center justify-center h-14 rounded-2xl font-semibold}
+.chip{@apply shrink-0 rounded-full px-4 py-2 text-sm font-medium bg-white border border-orange-100 cursor-pointer has-checked:bg-orange-600 has-checked:text-white has-checked:border-orange-600}
+.card{@apply flex gap-3 rounded-2xl bg-white p-3 shadow-sm}
+.seg{@apply flex-1 rounded-xl py-2 text-center text-sm font-medium cursor-pointer has-checked:bg-orange-600 has-checked:text-white}
+.round{@apply grid place-items-center size-11 rounded-full bg-white/90 shadow cursor-pointer}
+}
+</style>
+</head>
+<body class="bg-stone-200 font-sans">
+<main class="flex flex-wrap justify-center gap-8 p-6">
+
+<section id="welcome" class="phone">
+<div class="relative h-[500px] overflow-hidden bg-gradient-to-b from-amber-200 via-orange-300 to-orange-400">
+<div class="absolute top-20 right-14 size-24 rounded-full bg-amber-100"></div>
+<div class="absolute -left-24 bottom-10 h-52 w-96 rounded-[50%] bg-lime-700"></div>
+<div class="absolute -right-28 -bottom-6 h-56 w-[28rem] rounded-[50%] bg-green-800"></div>
+<div class="absolute -left-10 -bottom-24 h-48 w-[30rem] rounded-[50%] bg-amber-700"></div>
+</div>
+<div class="flex flex-1 flex-col p-6">
+<h1 class="text-4xl font-bold leading-tight">Dinner from the farm next door</h1>
+<p class="mt-3 text-stone-600">Order by noon and eat what was picked this morning.</p>
+<div class="mt-auto grid gap-2">
+<a href="#home" class="btn bg-orange-600 text-white">Get started</a>
+<button class="btn text-orange-700">I have an account</button>
+</div>
+</div>
+</section>
+
+<section id="home" class="phone">
+<div class="flex justify-between px-7 pt-4 text-sm font-semibold"><span>9:41</span><span class="flex gap-1.5"><i data-lucide="signal" class="size-4"></i><i data-lucide="wifi" class="size-4"></i><i data-lucide="battery-full" class="size-4"></i></span></div>
+<div class="flex-1 overflow-y-auto px-5 pb-4">
+<header class="flex items-center justify-between pt-4">
+<div><p class="text-xs text-stone-500">Deliver to</p><p class="flex items-center gap-1 font-semibold"><i data-lucide="map-pin" class="size-4 text-orange-600"></i>14 Orchard Lane</p></div>
+<div title="Nadia Rahman" aria-label="Nadia Rahman" class="grid size-11 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-rose-500 text-sm font-semibold text-white">NR</div>
+</header>
+<label class="mt-4 flex h-12 items-center gap-2 rounded-2xl bg-white px-4 shadow-sm"><i data-lucide="search" class="size-5 text-stone-400"></i><input type="search" placeholder="Tomatoes, stew, bread" class="w-full bg-transparent outline-none"></label>
+<div class="mt-4 flex justify-between gap-1 [&>label]:px-3">
+<label class="chip"><input type="radio" name="filter" class="sr-only" checked>All</label>
+<label class="chip"><input type="radio" name="filter" class="sr-only">Vegetables</label>
+<label class="chip"><input type="radio" name="filter" class="sr-only">Stews</label>
+<label class="chip"><input type="radio" name="filter" class="sr-only">Bakery</label>
+<label class="chip"><input type="radio" name="filter" class="sr-only">Dairy</label>
+</div>
+<div class="mt-5 mb-3 flex items-baseline justify-between"><h2 class="text-xl font-bold">Near you</h2><a href="#home" class="text-sm font-semibold text-orange-700">See all</a></div>
+<div id="dishes" class="grid gap-3"></div>
+</div>
+<nav class="grid grid-cols-4 border-t border-orange-100 bg-white pt-3 pb-5 text-xs text-stone-500 [&>a]:grid [&>a]:justify-items-center [&>a]:gap-1">
+<a href="#home" class="font-semibold text-orange-600"><i data-lucide="house"></i>Home</a>
+<a href="#home"><i data-lucide="compass"></i>Browse</a>
+<a href="#home"><i data-lucide="shopping-basket"></i>Basket</a>
+<a href="#home"><i data-lucide="user"></i>You</a>
+</nav>
+</section>
+
+<section id="dish" class="phone">
+<div class="relative h-80 shrink-0 bg-[radial-gradient(circle_at_50%_55%,#fdba74_0_12%,#ea580c_13%_30%,#fafaf9_31%_38%,#d6d3d1_39%_40%,#78350f_41%)]">
+<div class="absolute inset-x-5 top-6 flex justify-between">
+<a href="#home" aria-label="Back" class="round"><i data-lucide="arrow-left"></i></a>
+<label aria-label="Favourite" class="round has-checked:text-orange-600 has-checked:[&_svg]:fill-current"><input type="checkbox" class="sr-only"><i data-lucide="heart"></i></label>
+</div>
+</div>
+<div class="flex flex-1 flex-col px-6 py-5">
+<div class="flex items-start justify-between gap-2"><h1 class="text-2xl font-bold">Roast squash soup</h1><span class="flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"><i data-lucide="leaf" class="size-3"></i>Vegan</span></div>
+<p class="text-stone-500">Hillcrest Farm, 25 min</p>
+<div class="mt-4 flex gap-6 text-sm font-medium [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&_svg]:size-4 [&_svg]:text-orange-600">
+<span><i data-lucide="flame"></i>320 kcal</span><span><i data-lucide="clock"></i>25 min</span><span><i data-lucide="star"></i>4.9</span>
+</div>
+<p class="mt-4 text-stone-600">Butternut squash roasted with sage and garlic. Serves two.</p>
+<p class="mt-4 mb-2 font-semibold">Portion</p>
+<div class="flex rounded-2xl bg-white p-1">
+<label class="seg"><input type="radio" name="size" class="sr-only" checked>Small</label>
+<label class="seg"><input type="radio" name="size" class="sr-only">Regular</label>
+<label class="seg"><input type="radio" name="size" class="sr-only">Family</label>
+</div>
+<label class="mt-4 flex items-center gap-3"><input id="bread" type="checkbox" class="size-5 accent-orange-600">Add a slice of sourdough (+$2)</label>
+<div class="mt-auto flex items-center gap-4">
+<div class="flex items-center gap-3 rounded-2xl bg-white p-2">
+<button id="minus" aria-label="Decrease quantity" class="grid size-10 place-items-center"><i data-lucide="minus"></i></button>
+<span id="qty" class="w-4 text-center font-semibold">1</span>
+<button id="plus" aria-label="Increase quantity" class="grid size-10 place-items-center"><i data-lucide="plus"></i></button>
+</div>
+<a href="#home" id="add" class="btn flex-1 bg-orange-600 text-white">Add for $11.50</a>
+</div>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('dishes').innerHTML=[
+['Roast squash soup','Hillcrest Farm',25,4.9,212,'from-amber-300 via-orange-500 to-orange-700'],
+['Tomato galette','Three Oaks',35,4.7,98,'from-yellow-300 via-red-500 to-red-700'],
+['Buttermilk loaf','Mill Road Bakery',20,4.8,340,'from-amber-100 via-amber-400 to-amber-800']
+].map(([n,f,t,r,c,g])=>`<article class="card relative"><div class="size-24 shrink-0 rounded-xl bg-gradient-to-br ${g}"></div><div class="min-w-0 flex-1"><h3 class="font-semibold"><a href="#dish" class="after:absolute after:inset-0">${n}</a></h3><p class="text-sm text-stone-500">${f}, ${t} min</p><div class="mt-3 flex items-center justify-between"><p class="flex items-center gap-1 text-sm"><i data-lucide="star" class="size-4 fill-orange-500 text-orange-500"></i><b>${r}</b><span class="text-stone-400">(${c})</span></p><button aria-label="Add ${n}" class="relative grid size-9 place-items-center rounded-full bg-orange-600 text-white"><i data-lucide="plus" class="size-5"></i></button></div></div></article>`).join('');
+let q=1;
+const update=()=>{$('qty').textContent=q;$('add').textContent=`Add for $${(q*(11.5+($('bread').checked?2:0))).toFixed(2)}`};
+$('minus').onclick=()=>{q=Math.max(1,q-1);update()};
+$('plus').onclick=()=>{q++;update()};
+$('bread').onchange=update;
+lucide.createIcons();
+</script>
+</body>
+</html>

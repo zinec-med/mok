@@ -10,4 +10,4 @@ Needs the `mok` command (`cargo install --path .` in the mok folder).
 4. Run `mok png file.mok -o out`, look at the images, and fix what looks wrong.
 5. Deliver: `mok build file.mok` (all frames), `mok build file.mok --proto` (clickable), or `mok svg file.mok -o out` (for Figma).
 
-For changes, edit only the lines involved. Never rewrite the file. If a sidebar floats in the middle use `row stretch`; if a button is too wide add `self-start`; numbers are pixels.
+For changes, edit only the lines involved. Never rewrite the file. If a button is too wide add `self-start`; numbers are pixels.

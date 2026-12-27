@@ -6,23 +6,24 @@ use bumpalo::{collections::Vec as BVec, Bump};
 pub struct Node<'a> { pub raw: &'a str, pub line: u32, pub kids: &'a [Node<'a>], /// holds `$1` or `slot` somewhere, so a component has to fill it in
     pub vary: bool }
 
-/// Indentation -> tree.
-pub fn parse<'a>(src: &'a str, a: &'a Bump) -> &'a [Node<'a>] {
+/// Indentation -> tree. Components and classes defined inside a screen move to the top.
+pub fn parse<'a>(src: &'a str, a: &'a Bump) -> BVec<'a, Node<'a>> {
     let mut l: BVec<(u32, u32, &str)> = BVec::with_capacity_in(src.len() / 24 + 4, a);
     for (i, s) in src.split('\n').enumerate() {
         let b = s.as_bytes(); let ind = b.iter().take_while(|c| **c == b' ').count(); let raw = trim(&s[ind..]); if raw.is_empty() || raw.starts_with("//") { continue; }
         let ind = if matches!(b[ind], b'\t' | 128..) { s[..raw.as_ptr() as usize - s.as_ptr() as usize].chars().count() } else { ind }; l.push((ind as u32, i as u32 + 1, raw));
     }
-    fn kids<'a>(l: &[(u32, u32, &'a str)], i: &mut usize, above: i64, deep: u32, a: &'a Bump) -> &'a [Node<'a>] {
+    fn kids<'a>(l: &[(u32, u32, &'a str)], i: &mut usize, above: i64, deep: u32, up: &mut BVec<'a, Node<'a>>, verbatim: bool, a: &'a Bump) -> &'a [Node<'a>] {
         let mut o = BVec::new_in(a);
         while let Some(&(ind, line, raw)) = l.get(*i) {
             if ind as i64 <= above { break; }
-            *i += 1; let k = if deep < 200 { kids(l, i, ind as i64, deep + 1, a) } else { &[] };
-            o.push(Node { raw, line, kids: k, vary: raw.contains('$') || raw == "slot" || k.iter().any(|k| k.vary) });
+            *i += 1; let k = if deep < 200 { kids(l, i, ind as i64, deep + 1, up, verbatim || matches!(raw.split([' ', '.', ':']).next(), Some("code" | "pre" | "css" | "html")), a) } else { &[] };
+            let n = Node { raw, line, kids: k, vary: raw.contains('$') || raw == "slot" || k.iter().any(|k| k.vary) };
+            if deep > 0 && !verbatim && (raw.starts_with("def ") && !k.is_empty() || raw.starts_with('.') && style_line(raw).is_some()) { up.push(n); } else { o.push(n); }
         }
         o.into_bump_slice()
     }
-    kids(&l, &mut 0, -1, 0, a)
+    let mut up = BVec::new_in(a); let top = kids(&l, &mut 0, -1, 0, &mut up, false, a); up.extend_from_slice(top); up
 }
 pub fn has_slot(n: &Node) -> bool { n.raw == "slot" || n.vary && n.kids.iter().any(has_slot) }
 
@@ -62,6 +63,7 @@ pub fn parts<'a>(t: &'a str, a: &'a Bump) -> BVec<'a, &'a str> {
 }
 fn offset(raw: &str, w: &str) -> usize { w.as_ptr() as usize - raw.as_ptr() as usize }
 /// `raw` from this word on. The word has to be borrowed from it.
+pub fn rest<'a>(raw: &'a str, w: &str) -> Option<&'a str> { raw.as_bytes().as_ptr_range().contains(&w.as_ptr()).then(|| from(raw, w)) }
 pub fn from<'a>(raw: &'a str, w: &str) -> &'a str { &raw[offset(raw, w)..] }
 pub fn span<'a>(raw: &'a str, s: &[&str]) -> &'a str { match (s.first(), s.last()) { (Some(f), Some(l)) => &raw[offset(raw, f)..offset(raw, l) + l.len()], _ => "" } }
 
